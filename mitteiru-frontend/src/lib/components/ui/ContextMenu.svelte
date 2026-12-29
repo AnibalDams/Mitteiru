@@ -113,7 +113,7 @@
       style="top: {menuPosition.top}px; left: {menuPosition.left}px;"
       role="menu"
     >
-      <div class="bg-gray-900 border border-white/10 rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.6)] py-1 min-w-[160px] overflow-hidden">
+      <div class="bg-surface-raised border border-line rounded-[var(--radius-card)] shadow-panel py-1 min-w-[160px] overflow-hidden">
         {@render children()}
       </div>
     </div>

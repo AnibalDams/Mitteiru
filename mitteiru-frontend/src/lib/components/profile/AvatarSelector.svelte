@@ -61,11 +61,11 @@
       >
         <img
           src={avatarUrl}
-          alt="Avatar option"
-          class="w-full aspect-square object-cover rounded-2xl border-4 transition-all duration-200 {selectedAvatar ===
+          alt=""
+          class="aspect-square w-full rounded-[var(--radius-card)] border-2 object-cover transition-[opacity,border-color] duration-150 {selectedAvatar ===
           avatarUrl
-            ? 'border-indigo-500 opacity-100 scale-105 shadow-lg shadow-indigo-500/40 ring-4 ring-indigo-500/20'
-            : 'border-transparent opacity-70 group-hover:opacity-100 group-hover:scale-102'}"
+            ? 'border-accent-ink opacity-100 ring-2 ring-accent/25'
+            : 'border-transparent opacity-70 group-hover:opacity-100 '}"
         />
       </button>
     {/each}

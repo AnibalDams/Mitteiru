@@ -77,7 +77,7 @@
   });
 </script>
 
-<div class="min-h-screen bg-gray-950 text-white flex flex-col font-sans">
+<div class="min-h-screen bg-surface text-ink flex flex-col font-sans">
   <RouteProgress />
   <Navbar
     user={data?.user}

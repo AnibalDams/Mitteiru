@@ -279,17 +279,17 @@
       case 'down':
         return 'bg-red-500/15 text-red-300 border-red-500/30';
       default:
-        return 'bg-white/5 text-gray-400 border-white/10';
+        return 'bg-white/[0.03] text-ink-muted border-line';
     }
   }
 </script>
 
 <div class="space-y-6">
   <!-- Estado de sesión admin -->
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/5 border border-white/10 rounded-2xl px-5 py-4">
+  <div class="flex flex-col justify-between gap-3 rounded-[var(--radius-panel)] border border-line bg-surface-raised px-5 py-4 sm:flex-row sm:items-center">
     <div>
       <p class="text-sm font-semibold text-white">Sesión de administrador</p>
-      <p class="text-xs text-gray-400 mt-1">
+      <p class="text-xs text-ink-muted mt-1">
         {isAdmin
           ? 'Sesión activa. Ya puedes importar contenido a la base local.'
           : 'Importar requiere autenticación de administrador.'}
@@ -300,7 +300,7 @@
         <button
           type="button"
           onclick={logout}
-          class="px-4 py-2 rounded-xl text-sm font-bold bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+          class="px-4 py-2 rounded-[var(--radius-control)] text-sm font-medium bg-white/[0.03] border border-line text-ink-muted hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
         >
           Cerrar sesión
         </button>
@@ -308,7 +308,7 @@
         <button
           type="button"
           onclick={() => (showLogin = !showLogin)}
-          class="px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-500 transition-colors cursor-pointer"
+          class="px-4 py-2 rounded-[var(--radius-control)] text-sm font-medium bg-accent text-white hover:bg-accent-hover transition-colors cursor-pointer"
         >
           Iniciar sesión
         </button>
@@ -318,7 +318,7 @@
 
   {#if showLogin && !isAdmin}
     <form
-      class="bg-white/5 border border-white/10 rounded-2xl p-5 space-y-4"
+      class="space-y-4 rounded-[var(--radius-panel)] border border-line bg-surface-raised p-5"
       onsubmit={(event) => {
         event.preventDefault();
         login();
@@ -326,25 +326,25 @@
     >
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label for="admin-email" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">
+          <label for="admin-email" class="mb-2 block text-sm font-medium text-ink-muted">
             Email admin
           </label>
           <input
             id="admin-email"
             type="email"
             bind:value={adminEmail}
-            class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            class="w-full rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3.5 py-2.5 text-ink transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
           />
         </div>
         <div>
-          <label for="admin-password" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">
+          <label for="admin-password" class="mb-2 block text-sm font-medium text-ink-muted">
             Contraseña
           </label>
           <input
             id="admin-password"
             type="password"
             bind:value={adminPassword}
-            class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            class="w-full rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3.5 py-2.5 text-ink transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
           />
         </div>
       </div>
@@ -354,7 +354,7 @@
       <button
         type="submit"
         disabled={loggingIn}
-        class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-500 disabled:opacity-50 transition-colors cursor-pointer"
+        class="px-5 py-2.5 rounded-[var(--radius-control)] text-sm font-medium bg-accent text-white hover:bg-accent-hover disabled:opacity-50 transition-colors cursor-pointer"
       >
         {loggingIn ? 'Entrando...' : 'Entrar'}
       </button>
@@ -362,32 +362,32 @@
   {/if}
 
   <!-- Fuentes -->
-  <div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-6 space-y-4">
+  <div class="rounded-[var(--radius-panel)] border border-line bg-surface-raised p-6 space-y-4">
     <div class="flex items-center justify-between gap-3">
       <div>
-        <h2 class="text-xl font-bold text-white">Fuentes externas</h2>
-        <p class="text-sm text-gray-400 mt-1">
+        <h2 class="text-xl font-medium text-white">Fuentes externas</h2>
+        <p class="text-sm text-ink-muted mt-1">
           Busca, previsualiza e importa animes y episodios desde sitios externos.
         </p>
       </div>
       <button
         type="button"
         onclick={loadSources}
-        class="px-4 py-2 rounded-xl text-sm font-bold bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+        class="px-4 py-2 rounded-[var(--radius-control)] text-sm font-medium bg-white/[0.03] border border-line text-ink-muted hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
       >
         Recargar
       </button>
     </div>
 
     {#if loadingSources}
-      <p class="text-sm text-gray-400">Cargando fuentes...</p>
+      <p class="text-sm text-ink-muted">Cargando fuentes...</p>
     {:else}
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         {#each sources as source (source.id)}
           <div
-            class="rounded-2xl border p-4 transition-colors {source.id === selectedSourceId
-              ? 'border-indigo-500/60 bg-indigo-500/10'
-              : 'border-white/10 bg-black/20'}"
+            class="rounded-[var(--radius-panel)] border p-4 transition-colors {source.id === selectedSourceId
+              ? 'border-accent/60 bg-accent-soft'
+              : 'border-line bg-black/20'}"
           >
             <div class="flex items-start justify-between gap-3">
               <button
@@ -395,28 +395,28 @@
                 onclick={() => selectSource(source.id)}
                 class="text-left cursor-pointer"
               >
-                <p class="font-bold text-white">
+                <p class="font-medium text-white">
                   {source.name}
-                  <span class="ml-2 text-[10px] uppercase tracking-widest text-gray-500">{source.language}</span>
+                  <span class="ml-2 text-xs text-ink-subtle">{source.language}</span>
                 </p>
-                <p class="text-xs text-gray-400 mt-1">{source.description}</p>
-                <p class="text-[11px] text-gray-500 mt-2 break-all">{source.baseUrl}</p>
+                <p class="text-xs text-ink-muted mt-1">{source.description}</p>
+                <p class="text-[11px] text-ink-subtle mt-2 break-all">{source.baseUrl}</p>
               </button>
               <div class="flex flex-col items-end gap-2">
-                <span class="px-2 py-1 rounded-lg border text-[10px] font-bold uppercase {healthClass(source.health?.status)}">
+                <span class="px-2 py-1 rounded-[var(--radius-control)] border text-[11px] font-medium uppercase {healthClass(source.health?.status)}">
                   {source.health?.status ?? 'sin estado'}
                 </span>
                 <button
                   type="button"
                   onclick={() => checkHealth(source.id)}
-                  class="text-[11px] text-indigo-300 hover:text-indigo-200 cursor-pointer"
+                  class="text-[11px] text-accent-ink hover:text-ink cursor-pointer"
                 >
                   Verificar
                 </button>
               </div>
             </div>
             {#if source.health?.message}
-              <p class="text-[11px] text-gray-500 mt-2">{source.health.message}</p>
+              <p class="text-[11px] text-ink-subtle mt-2">{source.health.message}</p>
             {/if}
             {#if source.health?.hint}
               <p class="text-[11px] text-amber-300 mt-1">{source.health.hint}</p>
@@ -429,18 +429,18 @@
 
   <!-- Alertas -->
   {#if error}
-    <div class="p-4 rounded-2xl border bg-red-500/10 border-red-500/30 text-red-300 text-sm">
+    <div class="p-4 rounded-[var(--radius-panel)] border bg-red-500/10 border-red-500/30 text-red-300 text-sm">
       {error}
     </div>
   {/if}
   {#if notice}
-    <div class="p-4 rounded-2xl border bg-emerald-500/10 border-emerald-500/30 text-emerald-300 text-sm">
+    <div class="p-4 rounded-[var(--radius-panel)] border bg-emerald-500/10 border-emerald-500/30 text-emerald-300 text-sm">
       {notice}
     </div>
   {/if}
   {#if importResult}
-    <div class="p-4 rounded-2xl border bg-indigo-500/10 border-indigo-500/30 text-indigo-200 text-sm space-y-1">
-      <p class="font-bold">{importResult.message}</p>
+    <div class="p-4 rounded-[var(--radius-panel)] border bg-accent-soft border-accent/30 text-accent-ink text-sm space-y-1">
+      <p class="font-medium">{importResult.message}</p>
       <p>
         Anime: {importResult.createdAnime ? 'creado' : 'actualizado'} · Episodios nuevos:
         {importResult.episodesImported} · actualizados: {importResult.episodesUpdated}
@@ -453,7 +453,7 @@
   {/if}
 
   <!-- Búsqueda / catálogo -->
-  <div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-6 space-y-4">
+  <div class="rounded-[var(--radius-panel)] border border-line bg-surface-raised p-6 space-y-4">
     <form
       class="flex flex-col sm:flex-row gap-3"
       onsubmit={(event) => {
@@ -465,12 +465,12 @@
         type="search"
         bind:value={query}
         placeholder="Buscar en {selectedSource?.name ?? 'la fuente'}..."
-        class="flex-1 bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        class="flex-1 rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3.5 py-2.5 text-ink placeholder:text-ink-subtle transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
       />
       <button
         type="submit"
         disabled={loadingResults || !query.trim()}
-        class="px-5 py-3 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-500 disabled:opacity-50 transition-colors cursor-pointer"
+        class="px-5 py-3 rounded-[var(--radius-card)] text-sm font-medium bg-accent text-white hover:bg-accent-hover disabled:opacity-50 transition-colors cursor-pointer"
       >
         {loadingResults ? 'Buscando...' : 'Buscar'}
       </button>
@@ -481,9 +481,9 @@
         type="button"
         onclick={() => loadCatalog('popular')}
         disabled={loadingResults}
-        class="px-4 py-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer {catalogSort === 'popular' && !query.trim()
-          ? 'bg-indigo-600 border-indigo-500 text-white'
-          : 'bg-white/5 border-white/10 text-gray-300 hover:bg-white/10'}"
+        class="px-4 py-2 rounded-[var(--radius-card)] text-xs font-medium border transition-colors cursor-pointer {catalogSort === 'popular' && !query.trim()
+          ? 'bg-accent border-accent text-white'
+          : 'bg-white/[0.03] border-line text-ink-muted hover:bg-white/[0.06]'}"
       >
         Populares
       </button>
@@ -491,42 +491,42 @@
         type="button"
         onclick={() => loadCatalog('latest')}
         disabled={loadingResults}
-        class="px-4 py-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer {catalogSort === 'latest' && !query.trim()
-          ? 'bg-indigo-600 border-indigo-500 text-white'
-          : 'bg-white/5 border-white/10 text-gray-300 hover:bg-white/10'}"
+        class="px-4 py-2 rounded-[var(--radius-card)] text-xs font-medium border transition-colors cursor-pointer {catalogSort === 'latest' && !query.trim()
+          ? 'bg-accent border-accent text-white'
+          : 'bg-white/[0.03] border-line text-ink-muted hover:bg-white/[0.06]'}"
       >
         Recientes
       </button>
-      <span class="text-xs text-gray-500 ml-auto">Página {page}</span>
+      <span class="text-xs text-ink-subtle ml-auto">Página {page}</span>
     </div>
 
     {#if loadingResults}
-      <p class="text-sm text-gray-400">Consultando la fuente...</p>
+      <p class="text-sm text-ink-muted">Consultando la fuente...</p>
     {:else if results.length > 0}
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
         {#each results as item (item.externalId)}
           <button
             type="button"
             onclick={() => openAnime(item)}
-            class="text-left group bg-black/30 border border-white/10 rounded-2xl overflow-hidden hover:border-indigo-500/50 transition-colors cursor-pointer"
+            class="text-left group bg-white/[0.02] border border-line rounded-[var(--radius-panel)] overflow-hidden hover:border-line-strong transition-colors cursor-pointer"
           >
-            <div class="aspect-[2/3] bg-gray-800 overflow-hidden">
+            <div class="aspect-[2/3] bg-surface-overlay overflow-hidden">
               {#if item.poster}
                 <img
                   src={item.poster}
                   alt={item.title}
                   loading="lazy"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  class="w-full h-full object-cover  transition-transform duration-300"
                 />
               {:else}
-                <div class="w-full h-full flex items-center justify-center text-gray-600 text-xs px-2 text-center">
+                <div class="w-full h-full flex items-center justify-center text-ink-subtle text-xs px-2 text-center">
                   Sin portada
                 </div>
               {/if}
             </div>
             <div class="p-3 space-y-1">
-              <p class="text-sm font-bold text-white line-clamp-2">{item.title}</p>
-              <p class="text-[11px] text-gray-500">
+              <p class="text-sm font-medium text-white line-clamp-2">{item.title}</p>
+              <p class="text-[11px] text-ink-subtle">
                 {item.year ?? '—'} {#if item.episodeCount}· {item.episodeCount} eps{/if}
               </p>
             </div>
@@ -539,7 +539,7 @@
           type="button"
           onclick={() => changePage(-1)}
           disabled={page <= 1}
-          class="px-4 py-2 rounded-xl text-sm font-bold bg-white/5 border border-white/10 text-gray-300 disabled:opacity-40 hover:bg-white/10 transition-colors cursor-pointer"
+          class="px-4 py-2 rounded-[var(--radius-control)] text-sm font-medium bg-white/[0.03] border border-line text-ink-muted disabled:opacity-40 hover:bg-white/[0.06] transition-colors cursor-pointer"
         >
           Anterior
         </button>
@@ -547,7 +547,7 @@
           type="button"
           onclick={() => changePage(1)}
           disabled={!hasNextPage}
-          class="px-4 py-2 rounded-xl text-sm font-bold bg-white/5 border border-white/10 text-gray-300 disabled:opacity-40 hover:bg-white/10 transition-colors cursor-pointer"
+          class="px-4 py-2 rounded-[var(--radius-control)] text-sm font-medium bg-white/[0.03] border border-line text-ink-muted disabled:opacity-40 hover:bg-white/[0.06] transition-colors cursor-pointer"
         >
           Siguiente
         </button>
@@ -557,41 +557,41 @@
 
   <!-- Previsualización e importación -->
   {#if loadingDetails}
-    <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
-      <p class="text-sm text-gray-400">Cargando ficha y episodios...</p>
+    <div class="bg-white/[0.03] border border-line rounded-[var(--radius-panel)] p-6">
+      <p class="text-sm text-ink-muted">Cargando ficha y episodios...</p>
     </div>
   {:else if selectedAnime}
-    <div class="bg-white/5 backdrop-blur-xl border border-indigo-500/30 rounded-3xl p-6 space-y-5">
+    <div class="rounded-[var(--radius-panel)] border border-accent/30 bg-surface-raised p-6 space-y-5">
       <div class="flex items-start justify-between gap-4">
         <div class="flex gap-4">
           {#if selectedAnime.poster}
             <img
               src={selectedAnime.poster}
               alt={selectedAnime.title}
-              class="w-24 h-36 object-cover rounded-xl border border-white/10"
+              class="w-24 h-36 object-cover rounded-[var(--radius-card)] border border-line"
             />
           {/if}
           <div>
-            <h3 class="text-xl font-bold text-white">{selectedAnime.title}</h3>
+            <h3 class="text-xl font-medium text-white">{selectedAnime.title}</h3>
             {#if selectedAnime.altTitle}
-              <p class="text-sm text-gray-400">{selectedAnime.altTitle}</p>
+              <p class="text-sm text-ink-muted">{selectedAnime.altTitle}</p>
             {/if}
-            <p class="text-xs text-gray-500 mt-2">
+            <p class="text-xs text-ink-subtle mt-2">
               {selectedAnime.year ?? '—'} · {selectedAnime.type ?? 'Anime'} · {selectedAnime.status}
               {#if selectedAnime.studio}· {selectedAnime.studio}{/if}
             </p>
             {#if selectedAnime.genres.length > 0}
-              <p class="text-xs text-gray-400 mt-1">{selectedAnime.genres.join(' · ')}</p>
+              <p class="text-xs text-ink-muted mt-1">{selectedAnime.genres.join(' · ')}</p>
             {/if}
             {#if selectedAnime.synopsis}
-              <p class="text-sm text-gray-400 mt-3 line-clamp-4">{selectedAnime.synopsis}</p>
+              <p class="text-sm text-ink-muted mt-3 line-clamp-4">{selectedAnime.synopsis}</p>
             {/if}
           </div>
         </div>
         <button
           type="button"
           onclick={closeAnime}
-          class="px-3 py-2 rounded-xl text-xs font-bold bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10 transition-colors cursor-pointer"
+          class="px-3 py-2 rounded-[var(--radius-card)] text-xs font-medium bg-white/[0.03] border border-line text-ink-muted hover:bg-white/[0.06] transition-colors cursor-pointer"
         >
           Cerrar
         </button>
@@ -600,13 +600,13 @@
       {#if episodes.length > 0}
         <div class="space-y-3">
           <div class="flex items-center justify-between">
-            <p class="text-sm font-bold text-white">
+            <p class="text-sm font-medium text-white">
               Episodios ({selectedNumbers.length}/{episodes.length} seleccionados)
             </p>
             <button
               type="button"
               onclick={toggleAllEpisodes}
-              class="text-xs font-bold text-indigo-300 hover:text-indigo-200 cursor-pointer"
+              class="text-xs font-medium text-accent-ink hover:text-ink cursor-pointer"
             >
               {selectedNumbers.length === episodes.length ? 'Quitar todos' : 'Seleccionar todos'}
             </button>
@@ -616,9 +616,9 @@
               <button
                 type="button"
                 onclick={() => toggleEpisode(episode.number)}
-                class="px-2 py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer {selectedNumbers.includes(episode.number)
-                  ? 'bg-indigo-600 border-indigo-500 text-white'
-                  : 'bg-black/30 border-white/10 text-gray-400 hover:bg-white/10'}"
+                class="px-2 py-2 rounded-[var(--radius-control)] text-xs font-medium border transition-colors cursor-pointer {selectedNumbers.includes(episode.number)
+                  ? 'bg-accent border-accent text-white'
+                  : 'bg-white/[0.02] border-line text-ink-muted hover:bg-white/[0.06]'}"
                 title={episode.title ?? `Episodio ${episode.number}`}
               >
                 {episode.number}
@@ -627,7 +627,7 @@
           </div>
         </div>
       {:else}
-        <p class="text-sm text-gray-400">
+        <p class="text-sm text-ink-muted">
           Esta fuente no devolvió episodios. Puedes importar solo la ficha del anime.
         </p>
       {/if}
@@ -636,7 +636,7 @@
         type="button"
         onclick={importSelected}
         disabled={importing}
-        class="w-full px-5 py-3 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-500 disabled:opacity-50 transition-colors cursor-pointer"
+        class="w-full px-5 py-3 rounded-[var(--radius-card)] text-sm font-medium bg-accent text-white hover:bg-accent-hover disabled:opacity-50 transition-colors cursor-pointer"
       >
         {importing
           ? 'Importando...'

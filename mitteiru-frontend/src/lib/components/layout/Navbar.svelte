@@ -41,6 +41,7 @@
   let revealTimer: ReturnType<typeof setTimeout> | undefined;
   let navEl: HTMLElement | null = $state(null);
   let dropdownEl: HTMLElement | null = $state(null);
+  let avatarButtonEl: HTMLButtonElement | null = $state(null);
 
   const effectivelyHidden = $derived(isHidden && !isHoverRevealed);
 
@@ -56,9 +57,19 @@
     isDropdownOpen = !isDropdownOpen;
   }
 
+  function closeDropdown(restoreFocus = false) {
+    if (!isDropdownOpen) return;
+    isDropdownOpen = false;
+    if (restoreFocus) avatarButtonEl?.focus();
+  }
+
   function handleOutsideClick(e: MouseEvent) {
     if (dropdownEl?.contains(e.target as Node)) return;
-    isDropdownOpen = false;
+    closeDropdown();
+  }
+
+  function handleWindowKeydown(e: KeyboardEvent) {
+    if (e.key === 'Escape') closeDropdown(true);
   }
 
   function clearRevealTimer() {
@@ -160,7 +171,7 @@
   });
 </script>
 
-<svelte:window onclick={handleOutsideClick} />
+<svelte:window onclick={handleOutsideClick} onkeydown={handleWindowKeydown} />
 
 {#if isHidden}
   <div
@@ -174,22 +185,22 @@
 <nav
   bind:this={navEl}
   data-site-navbar
-  class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-gray-950/80 backdrop-blur-xl border-b border-white/10 {effectivelyHidden ? '-translate-y-full opacity-0' : 'translate-y-0 opacity-100'}"
+  class="fixed top-0 left-0 right-0 z-50 border-b border-line bg-surface/90 backdrop-blur-md transition-[translate,opacity] duration-300 {effectivelyHidden ? '-translate-y-full opacity-0' : 'translate-y-0 opacity-100'}"
   onpointerleave={handleNavLeave}
   onfocusin={handleNavFocusIn}
   onfocusout={handleNavFocusOut}
 >
-  <div class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 md:h-20 lg:px-8">
-    
-    <div class="flex min-w-0 items-center gap-4 lg:gap-8">
-      <a href="/" class="group flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5">
-        <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+  <div class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 md:h-16 lg:px-8">
+
+    <div class="flex min-w-0 items-center gap-3 lg:gap-6">
+      <a href="/" class="flex min-w-0 shrink-0 items-center gap-2 rounded-[var(--radius-control)]">
+        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-accent text-white">
+          <svg class="h-4.5 w-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
           </svg>
-        </div>
-        <span class="bg-gradient-to-r from-white via-gray-100 to-gray-400 bg-clip-text text-lg font-black tracking-tight text-transparent sm:text-2xl">Mitteiru</span>
+        </span>
+        <span class="text-lg font-semibold tracking-tight text-ink sm:text-xl">Mitteiru</span>
       </a>
 
       <div class="hidden md:flex items-center gap-1 text-sm font-medium">
@@ -198,14 +209,14 @@
             href={link.href}
             aria-current={isActive(link.href) ? 'page' : undefined}
             data-pending={isPending(link.href) ? 'true' : undefined}
-            class="relative px-3.5 py-2 rounded-lg transition-all {isActive(link.href)
-              ? 'text-white font-semibold bg-white/10 backdrop-blur-sm'
-              : 'text-gray-400 hover:text-white hover:bg-white/5'}"
+            class="relative rounded-[var(--radius-control)] px-3 py-2 transition-colors {isActive(link.href)
+              ? 'bg-white/[0.07] text-ink'
+              : 'text-ink-muted hover:bg-white/[0.04] hover:text-ink'}"
           >
             {link.label[currentLang]}
             {#if isPending(link.href)}
               <span
-                class="motion-essential absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-indigo-400 animate-pulse"
+                class="motion-essential absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-accent-ink animate-pulse"
                 aria-hidden="true"
               ></span>
             {/if}
@@ -216,20 +227,19 @@
       </div>
     </div>
 
-    <div class="flex shrink-0 items-center gap-2 sm:gap-4">
+    <div class="flex shrink-0 items-center gap-2 sm:gap-3">
       <div class="relative hidden lg:block">
-        <SearchBar 
-          placeholder={translations.nav.search[currentLang]} 
-          class="w-56 focus:w-72"
+        <SearchBar
+          placeholder={translations.nav.search[currentLang]}
+          class="w-56 focus-within:w-72"
           shortcut
         />
-        <kbd class="hidden lg:flex items-center absolute right-3 top-2.5 px-1.5 py-0.5 text-[10px] font-semibold text-gray-400 bg-white/10 rounded border border-white/10 pointer-events-none">⌘K</kbd>
       </div>
 
       <button
         type="button"
         onclick={onOpenSearch}
-        class="flex h-11 w-11 items-center justify-center rounded-full text-gray-300 transition-colors hover:bg-white/10 hover:text-white lg:hidden"
+        class="hidden h-11 w-11 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-white/[0.06] hover:text-ink md:flex lg:hidden"
         aria-label={translations.nav.searchTitle[currentLang]}
       >
         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -238,109 +248,116 @@
       </button>
 
       {#if user}
-        <div class="relative flex items-center gap-2 pl-2 border-l border-white/10">
-          <div
-            class="relative cursor-pointer group"
+        <div class="relative flex items-center gap-2 border-l border-line pl-2 sm:pl-3">
+          <button
+            bind:this={avatarButtonEl}
+            type="button"
+            class="relative flex h-9 w-9 items-center justify-center rounded-full"
             onclick={handleAvatarClick}
-            role="button"
-            tabindex="0"
             aria-haspopup="menu"
             aria-expanded={isDropdownOpen}
-            onkeydown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                handleAvatarClick(e as unknown as MouseEvent);
-              }
-            }}
+            aria-label={`${currentProfile?.name || user?.username || 'Usuario'}`}
           >
-            <img 
-              src={currentProfile?.photo || 'https://i.pravatar.cc/150?img=32'} 
-              alt={currentProfile?.name || user?.username || 'User'} 
-              class="w-9 h-9 rounded-full border border-indigo-500/50 group-hover:border-indigo-400 object-cover group-hover:scale-105 transition-all shadow-md"
-            >
-            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 rounded-full ring-2 ring-gray-950"></span>
-          </div>
+            <img
+              src={currentProfile?.photo || 'https://i.pravatar.cc/150?img=32'}
+              alt=""
+              class="h-9 w-9 rounded-full border border-line object-cover"
+            />
+          </button>
 
           {#if isDropdownOpen}
             <div
               bind:this={dropdownEl}
-              class="absolute right-0 top-full z-50 pt-2 max-md:hidden"
+              class="absolute right-0 top-full z-50 max-md:hidden pt-2"
             >
-              <div class="w-56 bg-gray-900/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.6)] py-2 origin-top-right animate-scale-in">
-              <div class="px-4 py-3 border-b border-white/10 mb-2">
-                <p class="text-sm font-bold text-white truncate">{currentProfile?.name || user?.username || 'Usuario'}</p>
-                <p class="text-xs text-gray-400 truncate">{translations.nav.premium[currentLang]}</p>
-              </div>
-
-              <a
-                href="/lists"
-                class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-300 hover:bg-white/10 hover:text-white transition-colors"
+              <div
+                role="menu"
+                aria-label={translations.nav.account[currentLang]}
+                class="w-60 origin-top-right rounded-[var(--radius-panel)] border border-line bg-surface-overlay p-1.5 shadow-panel animate-scale-in"
               >
-                <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
-                </svg>
-                {translations.nav.myLists[currentLang]}
-              </a>
+                <div class="px-3 py-2.5">
+                  <p class="truncate text-sm font-medium text-ink">{currentProfile?.name || user?.username || 'Usuario'}</p>
+                  {#if user?.username && currentProfile?.name && currentProfile.name !== user.username}
+                    <p class="truncate text-xs text-ink-subtle">{user.username}</p>
+                  {/if}
+                </div>
 
-              <a
-                href="/selectprofile"
-                class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-300 hover:bg-white/10 hover:text-white transition-colors"
-              >
-                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                </svg>
-                {translations.nav.changeProfile[currentLang]}
-              </a>
+                <div class="my-1 h-px bg-line" role="separator"></div>
 
-              <a
-                href="/admin"
-                class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-300 hover:bg-white/10 hover:text-white transition-colors"
-              >
-                <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-                Panel Admin
-              </a>
-
-              <a
-                href="/history"
-                class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-300 hover:bg-white/10 hover:text-white transition-colors"
-              >
-                <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                {translations.nav.history[currentLang]}
-              </a>
-
-              <div class="h-px bg-white/10 my-2"></div>
-
-              <form method="POST" action="/logout">
-                <button
-                  type="submit"
-                  class="w-full text-left flex items-center gap-3 px-4 py-2.5 text-sm text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
+                <a
+                  href="/lists"
+                  role="menuitem"
+                  class="flex items-center gap-3 rounded-[var(--radius-control)] px-3 py-2 text-sm text-ink-muted transition-colors hover:bg-white/[0.06] hover:text-ink"
                 >
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6h16M4 12h16M4 18h16" />
                   </svg>
-                  {translations.nav.logout[currentLang]}
-                </button>
-              </form>
+                  {translations.nav.myLists[currentLang]}
+                </a>
+
+                <a
+                  href="/history"
+                  role="menuitem"
+                  class="flex items-center gap-3 rounded-[var(--radius-control)] px-3 py-2 text-sm text-ink-muted transition-colors hover:bg-white/[0.06] hover:text-ink"
+                >
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  {translations.nav.history[currentLang]}
+                </a>
+
+                <a
+                  href="/selectprofile"
+                  role="menuitem"
+                  class="flex items-center gap-3 rounded-[var(--radius-control)] px-3 py-2 text-sm text-ink-muted transition-colors hover:bg-white/[0.06] hover:text-ink"
+                >
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                  {translations.nav.changeProfile[currentLang]}
+                </a>
+
+                <a
+                  href="/admin"
+                  role="menuitem"
+                  class="flex items-center gap-3 rounded-[var(--radius-control)] px-3 py-2 text-sm text-ink-muted transition-colors hover:bg-white/[0.06] hover:text-ink"
+                >
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  {translations.nav.adminPanel[currentLang]}
+                </a>
+
+                <div class="my-1 h-px bg-line" role="separator"></div>
+
+                <form method="POST" action="/logout">
+                  <button
+                    type="submit"
+                    role="menuitem"
+                    class="flex w-full cursor-pointer items-center gap-3 rounded-[var(--radius-control)] px-3 py-2 text-left text-sm text-red-400 transition-colors hover:bg-red-500/10 hover:text-red-300"
+                  >
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    {translations.nav.logout[currentLang]}
+                  </button>
+                </form>
               </div>
             </div>
           {/if}
         </div>
       {:else}
-        <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-1 sm:gap-2">
           <a
             href="/login"
-            class="hidden sm:inline-flex text-sm font-semibold text-gray-300 hover:text-white transition-colors px-3 py-1.5"
+            class="inline-flex min-h-9 items-center px-2.5 text-sm font-medium text-ink-muted transition-colors hover:text-ink sm:px-3"
           >
             {translations.nav.login[currentLang]}
           </a>
           <a
             href="/signup"
-            class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold px-3 py-1.5 sm:px-4 sm:py-2 rounded-full transition-all shadow-md shadow-indigo-600/30 hover:scale-105 whitespace-nowrap"
+            class="inline-flex min-h-9 items-center rounded-[var(--radius-control)] bg-accent px-3 text-sm font-medium text-white transition-colors hover:bg-accent-hover whitespace-nowrap sm:px-4"
           >
             {translations.nav.signup[currentLang]}
           </a>

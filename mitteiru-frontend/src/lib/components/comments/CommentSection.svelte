@@ -68,7 +68,7 @@
         );
       }
     } catch (err) {
-      toastError('No se pudo publicar el comentario', 'Revisá tu conexión e intentá de nuevo.');
+      toastError('No se pudo publicar el comentario', 'Revisa tu conexión e intenta de nuevo.');
       console.error(err);
     } finally {
       submitting = false;
@@ -81,21 +81,21 @@
 </script>
 
 <div class="mt-8">
-  <h3 class="text-xl font-bold text-white mb-4">Comentarios ({comments.length})</h3>
+  <h3 class="text-xl font-medium text-white mb-4">Comentarios ({comments.length})</h3>
   
   {#if profileId}
-    <div class="bg-white/5 border border-white/10 rounded-2xl p-4 mb-6">
+    <div class="bg-white/[0.03] border border-line rounded-[var(--radius-panel)] p-4 mb-6">
       <div class="flex gap-3">
         <img
           src={profileImage || 'https://i.pravatar.cc/150?img=32'}
           alt={profileName || 'Usuario'}
-          class="w-10 h-10 rounded-full object-cover border border-white/20"
+          class="w-10 h-10 rounded-full object-cover border border-line-strong"
         />
         <div class="flex-1">
           <textarea
             bind:value={newComment}
             placeholder="Escribe un comentario..."
-            class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+            class="w-full resize-none rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-subtle transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40 resize-none"
             rows="3"
           ></textarea>
           <div class="flex justify-end mt-2">
@@ -113,8 +113,8 @@
       </div>
     </div>
   {:else}
-    <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center mb-6">
-      <p class="text-gray-400">Debes seleccionar un perfil para comentar.</p>
+    <div class="bg-white/[0.03] border border-line rounded-[var(--radius-panel)] p-6 text-center mb-6">
+      <p class="text-ink-muted">Debes seleccionar un perfil para comentar.</p>
     </div>
   {/if}
 
@@ -123,29 +123,29 @@
       <Loader />
     </div>
   {:else if error}
-    <div class="bg-red-900/20 border border-red-500/30 rounded-2xl p-4 mb-6">
+    <div class="bg-red-900/20 border border-red-500/30 rounded-[var(--radius-panel)] p-4 mb-6">
       <p class="text-red-400 text-center">{error}</p>
     </div>
   {:else if comments.length === 0}
-    <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center">
-      <p class="text-gray-400">No hay comentarios aún. ¡Sé el primero en comentar!</p>
+    <div class="rounded-[var(--radius-card)] border border-line bg-white/[0.02] p-6 text-center">
+      <p class="text-sm text-ink-muted">No hay comentarios aún. Sé el primero en comentar.</p>
     </div>
   {:else}
     <div class="space-y-4">
       {#each comments as comment (comment._id)}
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+        <div class="rounded-[var(--radius-card)] border border-line bg-white/[0.02] p-4">
           <div class="flex gap-3">
             <img
               src={comment.profileImage || 'https://i.pravatar.cc/150?img=32'}
               alt={comment.profileName}
-              class="w-10 h-10 rounded-full object-cover border border-white/20"
+              class="w-10 h-10 rounded-full object-cover border border-line-strong"
             />
             <div class="flex-1">
               <div class="flex items-center gap-2 mb-1">
-                <span class="font-bold text-white">{comment.profileName}</span>
-                <span class="text-gray-500 text-xs">• {formatDate(comment.date)}</span>
+                <span class="text-sm font-medium text-ink">{comment.profileName}</span>
+                <span class="text-xs text-ink-subtle tabular">• {formatDate(comment.date)}</span>
               </div>
-              <p class="text-gray-300 text-sm">{comment.content}</p>
+              <p class="text-ink-muted text-sm">{comment.content}</p>
             </div>
           </div>
         </div>

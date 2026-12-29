@@ -10,6 +10,6 @@
 
 <div class="flex items-center justify-center p-8">
   <div
-    class="{sizeClasses[size]} border-indigo-500 border-t-transparent rounded-full animate-spin"
+    class="{sizeClasses[size]} border-accent border-t-transparent rounded-full animate-spin"
   ></div>
 </div>

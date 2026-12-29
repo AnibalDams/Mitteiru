@@ -27,9 +27,9 @@
       class="max-w-none"
     />
 
-    <p class="text-xs leading-relaxed text-gray-500">
+    <p class="text-xs leading-relaxed text-ink-subtle">
       {currentLang === 'es'
-        ? 'Buscá por título, género o estudio y te llevamos al resultado.'
+        ? 'Busca por título, género o estudio y te llevamos al resultado.'
         : 'Search by title, genre or studio and we will take you to the results.'}
     </p>
   </div>

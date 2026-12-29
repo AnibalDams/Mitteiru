@@ -29,19 +29,19 @@
   } = $props();
 
   const variantStyles: Record<Variant, string> = {
-    primary: 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/30 hover:scale-[1.02] active:scale-95',
-    secondary: 'bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/10 hover:scale-[1.02] active:scale-95',
-    glass: 'bg-gray-900/80 hover:bg-gray-800/90 text-gray-200 border border-white/10 backdrop-blur-md',
-    outline: 'border border-gray-600 hover:border-white text-gray-400 hover:text-white',
-    danger: 'bg-red-600/80 hover:bg-red-600 text-white shadow-lg shadow-red-600/20',
-    ghost: 'bg-transparent hover:bg-white/10 text-gray-300 hover:text-white'
+    primary: 'bg-accent hover:bg-accent-hover text-white border border-transparent',
+    secondary: 'bg-white/[0.06] hover:bg-white/[0.06] text-ink border border-line',
+    glass: 'bg-surface-raised hover:bg-surface-overlay text-ink border border-line',
+    outline: 'border border-line-strong hover:border-line-strong text-ink-muted hover:text-ink',
+    danger: 'bg-red-600/90 hover:bg-red-600 text-white border border-transparent',
+    ghost: 'bg-transparent hover:bg-white/[0.06] text-ink-muted hover:text-ink'
   };
 
   const sizeStyles: Record<Size, string> = {
-    sm: 'px-3 py-1.5 text-xs rounded-lg font-semibold',
-    md: 'px-6 py-2.5 text-sm rounded-xl font-bold',
-    lg: 'px-8 py-3.5 text-base rounded-full font-bold',
-    icon: 'p-2 rounded-lg'
+    sm: 'min-h-9 px-3 py-1.5 text-xs',
+    md: 'min-h-10 px-4 py-2 text-sm',
+    lg: 'min-h-11 px-5 py-2.5 text-sm',
+    icon: 'h-10 w-10 p-0'
   };
 </script>
 
@@ -51,7 +51,7 @@
   aria-busy={loading || undefined}
   {onclick}
   aria-label={ariaLabel}
-  class="inline-flex touch-manipulation items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:transform-none max-md:min-h-11 {variantStyles[variant]} {sizeStyles[size]} {fullWidth ? 'w-full' : ''} {className}"
+  class="inline-flex touch-manipulation cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-control)] font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-40 max-md:min-h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink {variantStyles[variant]} {sizeStyles[size]} {fullWidth ? 'w-full' : ''} {className}"
 >
   {#if loading}
     <span

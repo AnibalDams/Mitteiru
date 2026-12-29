@@ -402,9 +402,9 @@
 
 <div
   bind:this={containerEl}
-  class="player-shell overflow-hidden bg-black shadow-[0_0_40px_rgba(79,70,229,0.15),_0_8px_32px_rgba(0,0,0,0.4)] {isFullscreenLike
+  class="player-shell overflow-hidden bg-black shadow-card {isFullscreenLike
     ? 'fixed inset-0 z-[200] h-[100dvh] w-screen rounded-none border-0'
-    : 'relative aspect-video w-full rounded-2xl border border-white/10'}"
+    : 'relative aspect-video w-full rounded-[var(--radius-panel)] border border-line'}"
   role="region"
   aria-label="Reproductor de video"
   onmouseenter={showControlsFn}
@@ -423,7 +423,7 @@
 
   {#if seekHint}
     <div class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
-      <span class="rounded-full border border-white/15 bg-black/70 px-4 py-2 text-base font-bold text-white backdrop-blur-sm">
+      <span class="rounded-full border border-line bg-black/70 px-4 py-2 text-base font-medium text-white backdrop-blur-sm">
         {seekHint}
       </span>
     </div>
@@ -437,7 +437,7 @@
         </svg>
       </div>
       <p class="text-white text-lg font-medium mb-2">Error de reproducción</p>
-      <p class="text-gray-400 text-sm max-w-md mb-6">{error}</p>
+      <p class="text-ink-muted text-sm max-w-md mb-6">{error}</p>
       <Button variant="outline" class="mt-4" onclick={() => videoEl?.load()}>
         Reintentar
       </Button>
@@ -485,7 +485,7 @@
     <!-- Indicador central de reproducción (solo pausado) -->
     {#if !isPlaying && !error && (poster || (!isLoading && !isWaiting))}
       <div class="pointer-events-none absolute inset-0 z-[6] flex items-center justify-center">
-        <span class="flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-black/55 shadow-xl backdrop-blur-sm">
+        <span class="flex h-14 w-14 items-center justify-center rounded-full border border-line-strong bg-black/55  backdrop-blur-sm">
           <svg class="ml-0.5 h-7 w-7 fill-white" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M8 5v14l11-7z" />
           </svg>
@@ -532,11 +532,11 @@
               ></div>
             {/if}
             <div
-              class="relative z-10 h-full rounded-full bg-gradient-to-r from-indigo-500 to-indigo-400 shadow-[0_0_8px_rgba(99,102,241,0.6)] transition-all duration-75 ease-out"
+              class="relative z-10 h-full rounded-full bg-accent-ink transition-[width] duration-75 ease-out"
               style="width: {duration > 0 ? (currentTime / duration) * 100 : 0}%"
             ></div>
             <div
-              class="pointer-events-none absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 group-focus:opacity-100"
+              class="pointer-events-none absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white opacity-0  transition-opacity duration-200 group-hover:opacity-100 group-focus:opacity-100"
               style="left: {duration > 0 ? (currentTime / duration) * 100 : 0}%"
             ></div>
           </div>
@@ -556,7 +556,7 @@
             size="icon"
             onclick={onPrevEpisode}
             disabled={!hasPrev}
-            class="text-white/70 hover:text-white hover:bg-white/10 disabled:text-white/20 disabled:hover:bg-transparent transition-all duration-200 rounded-lg"
+            class="text-white/70 hover:text-white hover:bg-white/[0.06] disabled:text-white/20 disabled:hover:bg-transparent transition-colors duration-200 rounded-[var(--radius-control)]"
             aria-label="Episodio anterior"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -568,7 +568,7 @@
             variant="ghost"
             size="icon"
             onclick={togglePlayPause}
-            class="text-white hover:text-indigo-300 hover:bg-indigo-600/20 transition-all duration-200 rounded-lg p-2"
+            class="text-white hover:text-accent-ink hover:bg-accent/20 transition-colors duration-200 rounded-[var(--radius-control)] p-2"
             aria-label={isPlaying ? 'Pausar' : 'Reproducir'}
           >
             {#if isPlaying}
@@ -586,7 +586,7 @@
             size="icon"
             onclick={onNextEpisode}
             disabled={!hasNext}
-            class="text-white/70 hover:text-white hover:bg-white/10 disabled:text-white/20 disabled:hover:bg-transparent transition-all duration-200 rounded-lg"
+            class="text-white/70 hover:text-white hover:bg-white/[0.06] disabled:text-white/20 disabled:hover:bg-transparent transition-colors duration-200 rounded-[var(--radius-control)]"
             aria-label="Siguiente episodio"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -604,21 +604,21 @@
               variant="ghost"
               size="icon"
               onclick={() => (speedOpen = !speedOpen)}
-              class="text-white/70 hover:text-white hover:bg-white/10 transition-all duration-200 rounded-lg"
+              class="text-white/70 hover:text-white hover:bg-white/[0.06] transition-colors duration-200 rounded-[var(--radius-control)]"
               aria-label={`Velocidad: ${playbackRate}x`}
             >
-              <span class="text-xs font-bold font-mono px-2 py-1 bg-white/10 rounded">{playbackRate}x</span>
+              <span class="text-xs font-medium font-mono px-2 py-1 bg-white/[0.06] rounded">{playbackRate}x</span>
             </Button>
 
             {#if speedOpen}
-              <div class="absolute bottom-full left-1/2 z-30 mb-2 w-52 -translate-x-1/2 rounded-xl border border-white/10 bg-gray-900/95 p-1.5 shadow-xl backdrop-blur-md">
+              <div class="absolute bottom-full left-1/2 z-30 mb-2 w-52 -translate-x-1/2 rounded-[var(--radius-card)] border border-line bg-surface-overlay p-1.5  backdrop-blur-md">
                 <div class="grid grid-cols-4 gap-1">
                   {#each PLAYBACK_RATES as rate}
                     <button
                       type="button"
-                      class="min-h-9 rounded-lg px-2.5 text-xs font-semibold transition-colors {playbackRate === rate
-                        ? 'bg-indigo-600/30 text-indigo-200'
-                        : 'text-white/75 hover:bg-white/10 hover:text-white'}"
+                      class="min-h-9 rounded-[var(--radius-control)] px-2.5 text-xs font-semibold transition-colors {playbackRate === rate
+                        ? 'bg-accent/25 text-accent-ink'
+                        : 'text-white/75 hover:bg-white/[0.06] hover:text-white'}"
                       onclick={() => changeRate(rate)}
                     >
                       {rate}x
@@ -636,7 +636,7 @@
               variant="ghost"
               size="icon"
               onclick={toggleMute}
-              class="text-white/70 hover:text-white hover:bg-white/10 transition-all duration-200 rounded-lg"
+              class="text-white/70 hover:text-white hover:bg-white/[0.06] transition-colors duration-200 rounded-[var(--radius-control)]"
               aria-label={isMuted ? 'Activar sonido' : 'Silenciar'}
             >
               {#if isMuted || volume === 0}
@@ -655,8 +655,8 @@
                 </svg>
               {/if}
             </Button>
-            <div class="absolute bottom-full right-0 mb-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200">
-              <div class="bg-gray-900/95 border border-white/10 rounded-lg p-3 min-w-[100px] flex items-center gap-2 shadow-xl">
+            <div class="absolute bottom-full right-0 mb-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-colors duration-200">
+              <div class="bg-surface-overlay border border-line rounded-[var(--radius-control)] p-3 min-w-[100px] flex items-center gap-2 ">
                 <input
                   type="range"
                   min="0"
@@ -664,7 +664,7 @@
                   step="0.01"
                   bind:value={volume}
                   oninput={(e) => handleVolumeChange(Number((e.currentTarget as HTMLInputElement).value))}
-                  class="flex-1 h-2 appearance-none bg-white/20 rounded-full accent-indigo-500 cursor-pointer"
+                  class="flex-1 h-2 appearance-none bg-white/20 rounded-full accent-accent-ink cursor-pointer"
                   aria-label="Volumen"
                   style="width: 80px;"
                 />
@@ -681,7 +681,7 @@
             variant="ghost"
             size="icon"
             onclick={() => void toggleFullscreen()}
-            class="text-white/70 hover:text-white hover:bg-white/10 transition-all duration-200 rounded-lg"
+            class="text-white/70 hover:text-white hover:bg-white/[0.06] transition-colors duration-200 rounded-[var(--radius-control)]"
             aria-label={isFullscreenLike ? 'Salir pantalla completa' : 'Pantalla completa'}
           >
             {#if isFullscreenLike}
@@ -714,7 +714,7 @@
           onload={() => isLoading = false}
         ></iframe>
       {:else}
-        <div class="w-full h-full flex items-center justify-center text-sm text-gray-400 bg-black/40">
+        <div class="w-full h-full flex items-center justify-center text-sm text-ink-muted bg-white/[0.03]">
           Fuente de vídeo no permitida.
         </div>
       {/if}
@@ -727,15 +727,15 @@
       <div class="flex items-center justify-between max-w-7xl mx-auto">
         <h3 class="text-white font-semibold truncate max-w-md">{title}</h3>
         <div class="hidden items-center gap-2 md:flex">
-          <kbd class="px-2.5 py-1 bg-black/60 border border-white/10 rounded text-xs text-white/70 font-mono">Space</kbd>
+          <kbd class="px-2.5 py-1 bg-black/60 border border-line rounded text-xs text-white/70 font-mono">Space</kbd>
           <span class="text-white/50 text-xs">Reproducir/Pausar</span>
-          <kbd class="px-2.5 py-1 bg-black/60 border border-white/10 rounded text-xs text-white/70 font-mono">F</kbd>
+          <kbd class="px-2.5 py-1 bg-black/60 border border-line rounded text-xs text-white/70 font-mono">F</kbd>
           <span class="text-white/50 text-xs">Pantalla completa</span>
-          <kbd class="px-2.5 py-1 bg-black/60 border border-white/10 rounded text-xs text-white/70 font-mono">←/→</kbd>
+          <kbd class="px-2.5 py-1 bg-black/60 border border-line rounded text-xs text-white/70 font-mono">←/→</kbd>
           <span class="text-white/50 text-xs">Buscar ±10s</span>
-          <kbd class="px-2.5 py-1 bg-black/60 border border-white/10 rounded text-xs text-white/70 font-mono">M</kbd>
+          <kbd class="px-2.5 py-1 bg-black/60 border border-line rounded text-xs text-white/70 font-mono">M</kbd>
           <span class="text-white/50 text-xs">Silenciar</span>
-          <kbd class="px-2.5 py-1 bg-black/60 border border-white/10 rounded text-xs text-white/70 font-mono">↑/↓</kbd>
+          <kbd class="px-2.5 py-1 bg-black/60 border border-line rounded text-xs text-white/70 font-mono">↑/↓</kbd>
           <span class="text-white/50 text-xs">Volumen</span>
         </div>
       </div>

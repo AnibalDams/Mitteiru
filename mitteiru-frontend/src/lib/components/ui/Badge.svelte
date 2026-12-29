@@ -14,20 +14,20 @@
   } = $props();
 
   const variantStyles: Record<Variant, string> = {
-    watching: 'bg-indigo-600/90 text-white border-white/10',
-    completed: 'bg-gray-900/80 text-gray-300 border-white/10',
-    finished: 'bg-green-500/20 text-green-400 border-green-500/30',
-    releasing: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
-    new: 'bg-indigo-600 text-white font-extrabold',
-    default: 'bg-white/10 text-gray-300 border-white/10 backdrop-blur-md'
+    watching: 'bg-accent-soft text-accent-ink border-accent/25',
+    completed: 'bg-white/[0.03] text-ink-muted border-line',
+    finished: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20',
+    releasing: 'bg-amber-500/10 text-amber-300 border-amber-500/20',
+    new: 'bg-accent text-white border-transparent',
+    default: 'bg-white/[0.03] text-ink-muted border-line'
   };
 </script>
 
 <span
-  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-bold border backdrop-blur-md shadow-md transition-all {variantStyles[variant]} {className}"
+  class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium {variantStyles[variant]} {className}"
 >
   {#if pulse}
-    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+    <span class="motion-essential h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
   {/if}
   {text}
 </span>

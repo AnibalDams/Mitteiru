@@ -68,7 +68,7 @@
   data-route-progress
 >
   <div
-    class="h-full origin-left bg-gradient-to-r from-indigo-500 via-indigo-400 to-pink-500 shadow-[0_0_12px_rgba(99,102,241,0.75)] transition-[transform,opacity] duration-200 ease-out"
+    class="h-full origin-left bg-accent-ink transition-[transform,opacity] duration-200 ease-out"
     style={`transform: scaleX(${progress / 100}); opacity: ${visible ? 1 : 0}`}
   ></div>
 </div>

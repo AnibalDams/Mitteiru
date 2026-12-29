@@ -166,7 +166,7 @@
 </script>
 
 <svelte:head>
-  <title>My Lists - Mitteiru</title>
+  <title>Mis listas - Mitteiru</title>
 </svelte:head>
 
 <div class="mx-auto max-w-7xl px-4 pb-20 pt-24 sm:px-6 sm:pt-32">
@@ -177,18 +177,18 @@
       <button
         onclick={() => (isListDropdownOpen = !isListDropdownOpen)}
         type="button"
-        class="flex max-w-full items-center gap-2 text-2xl font-extrabold tracking-tight text-white transition-colors hover:text-indigo-400 sm:text-4xl md:text-5xl md:gap-3"
+        class="flex max-w-full items-center gap-2 text-2xl font-semibold tracking-tight text-ink transition-colors hover:text-accent-ink sm:text-3xl md:text-4xl"
       >
         <span class="truncate">{activeListName}</span>
-        <svg class="w-6 h-6 shrink-0 text-indigo-500 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7" />
+        <svg class="w-6 h-6 shrink-0 text-accent-ink sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 9l-7 7-7-7" />
         </svg>
       </button>
 
       <!-- Dropdown of User Lists -->
       {#if isListDropdownOpen}
         <div
-          class="absolute left-0 mt-4 w-64 bg-gray-900/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.6)] py-2 z-50 origin-top-left animate-scale-in"
+          class="absolute left-0 mt-4 w-64 bg-surface-overlay  border border-line rounded-[var(--radius-panel)] shadow-panel py-2 z-50 origin-top-left animate-scale-in"
         >
           {#each lists as list (list._id)}
             <button
@@ -199,11 +199,11 @@
               type="button"
               class="w-full flex items-center justify-between px-5 py-3 text-sm transition-colors cursor-pointer {String(list._id) ===
               String(activeListId)
-                ? 'text-white bg-white/10 border-l-4 border-indigo-500 font-semibold'
-                : 'text-gray-400 hover:text-white hover:bg-white/5'}"
+                ? 'border-l-2 border-accent bg-white/[0.06] font-medium text-ink'
+                : 'border-l-2 border-transparent text-ink-muted hover:bg-white/[0.04] hover:text-ink'}"
             >
               <span>{list.name}</span>
-              <span class="text-xs bg-white/10 px-2 py-0.5 rounded-full">{countItemsInList(list._id)}</span>
+              <span class="text-xs bg-white/[0.06] px-2 py-0.5 rounded-full">{countItemsInList(list._id)}</span>
             </button>
           {/each}
         </div>
@@ -226,7 +226,7 @@
 
   <!-- Anime Grid for Selected List -->
   {#if currentListAnimes.length > 0}
-    <div class="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
       {#each currentListAnimes as item, index (item._id || item.id2 || item.animeId)}
         {@const animeObj = item.anime || item}
         <AnimeCard
@@ -243,9 +243,7 @@
     <EmptyState
       variant="bookmark"
       title={translations.lists.emptyList[currentLang]}
-      description={currentLang === 'es'
-        ? 'Buscá anime en el directorio y guardalos en esta lista.'
-        : 'Find anime in the directory and save them to this list.'}
+      description={translations.lists.emptyHint[currentLang]}
     >
       {#snippet action()}
         <Button variant="primary" size="md" onclick={() => goto('/directory')}>
@@ -262,11 +260,11 @@
   title={translations.lists.createListTitle[currentLang]}
   onclose={() => (isCreateModalOpen = false)}
 >
-  <p class="text-sm text-gray-400 mb-6">{translations.lists.createListSubtitle[currentLang]}</p>
+  <p class="text-sm text-ink-muted mb-6">{translations.lists.createListSubtitle[currentLang]}</p>
 
   <div class="space-y-6">
     <div>
-      <label for="list-name-input" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">
+      <label for="list-name-input" class="mb-2 block text-sm font-medium text-ink-muted">
         {translations.lists.listName[currentLang]}
       </label>
       <input
@@ -274,19 +272,19 @@
         type="text"
         bind:value={newListName}
         placeholder={translations.lists.listPlaceholder[currentLang]}
-        class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
+        class="w-full rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3.5 py-2.5 text-ink placeholder:text-ink-subtle transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
       />
     </div>
 
     <div>
-      <span class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">
+      <span class="mb-3 block text-sm font-medium text-ink-muted">
         {translations.lists.privacy[currentLang]}
       </span>
       <div class="flex gap-4">
         <label class="flex-1 cursor-pointer">
           <input type="radio" bind:group={newListPrivacy} value="public" class="sr-only peer" />
           <div
-            class="bg-black/30 border border-white/10 text-gray-400 rounded-xl p-3 text-center text-sm font-semibold peer-checked:border-indigo-500 peer-checked:bg-indigo-600/20 peer-checked:text-indigo-300 transition-all"
+            class="rounded-[var(--radius-control)] border border-line bg-white/[0.03] p-3 text-center text-sm font-medium text-ink-muted transition-colors peer-checked:border-accent peer-checked:bg-accent-soft peer-checked:text-accent-ink"
           >
             {translations.lists.public[currentLang]}
           </div>
@@ -294,7 +292,7 @@
         <label class="flex-1 cursor-pointer">
           <input type="radio" bind:group={newListPrivacy} value="private" class="sr-only peer" />
           <div
-            class="bg-black/30 border border-white/10 text-gray-400 rounded-xl p-3 text-center text-sm font-semibold peer-checked:border-indigo-500 peer-checked:bg-indigo-600/20 peer-checked:text-indigo-300 transition-all"
+            class="rounded-[var(--radius-control)] border border-line bg-white/[0.03] p-3 text-center text-sm font-medium text-ink-muted transition-colors peer-checked:border-accent peer-checked:bg-accent-soft peer-checked:text-accent-ink"
           >
             {translations.lists.private[currentLang]}
           </div>
@@ -311,12 +309,12 @@
 <!-- Modal: Confirm Remove Anime -->
 <ConfirmModal
   isOpen={removeAnimeModal.open}
-  title="Quitar de la lista"
-  message="¿Estás seguro de que quieres quitar este anime de la lista?"
+  title={translations.lists.removeTitle[currentLang]}
+  message={translations.lists.removeMessage[currentLang]}
   type="confirm"
   variant="danger"
-  confirmText="Quitar"
-  cancelText="Cancelar"
+  confirmText={translations.lists.removeAction[currentLang]}
+  cancelText={translations.lists.cancel[currentLang]}
   isLoading={isMutating}
   onConfirm={confirmRemoveAnime}
   onClose={() => (removeAnimeModal = { open: false, listId: '', animeId: '' })}
@@ -325,19 +323,19 @@
 <!-- Modal: Change Anime List -->
 <Modal
   isOpen={changeListModal.open}
-  title="Cambiar de lista"
+  title={translations.lists.changeTitle[currentLang]}
   onclose={closeChangeListModal}
   size="md"
 >
-  <p class="text-sm text-gray-400 mb-6">Mover <strong class="text-white">{changeListModal.animeName}</strong> a otra lista:</p>
+  <p class="mb-6 text-sm text-ink-muted">{translations.lists.movePrefix[currentLang]} <strong class="font-medium text-ink">{changeListModal.animeName}</strong> {translations.lists.moveSuffix[currentLang]}</p>
 
   {#if availableLists.length > 0}
     <div class="space-y-3 max-h-[50vh] overflow-y-auto custom-scrollbar pr-1">
       {#each availableLists as list (list._id)}
-        <label class="flex items-center justify-between p-4 rounded-2xl border transition-all cursor-pointer {selectedTargetListId === String(list._id)
-          ? 'bg-indigo-600/20 border-indigo-500 text-white'
-          : 'bg-black/30 border-white/10 text-gray-300 hover:bg-white/5'}">
-          <span class="font-medium text-sm">{list.name}</span>
+        <label class="flex cursor-pointer items-center justify-between rounded-[var(--radius-card)] border p-3.5 transition-colors {selectedTargetListId === String(list._id)
+          ? 'border-accent/50 bg-accent-soft text-ink'
+          : 'border-line bg-white/[0.02] text-ink-muted hover:bg-white/[0.05]'}">
+          <span class="text-sm font-medium text-ink">{list.name}</span>
           <input
             type="radio"
             name="target-list"
@@ -345,7 +343,7 @@
             bind:group={selectedTargetListId}
             class="sr-only peer"
           />
-          <svg class="w-5 h-5 text-indigo-400 opacity-0 peer-checked:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-5 h-5 text-accent-ink opacity-0 peer-checked:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
           </svg>
         </label>
@@ -354,16 +352,16 @@
 
     <div class="mt-6 flex justify-end gap-3">
       <Button variant="secondary" size="sm" onclick={closeChangeListModal} disabled={isMutating}>
-        Cancelar
+        {translations.lists.cancel[currentLang]}
       </Button>
       <Button variant="primary" size="sm" disabled={!selectedTargetListId} loading={isMutating} onclick={confirmChangeList}>
-        Mover
+        {translations.lists.move[currentLang]}
       </Button>
     </div>
   {:else}
-    <p class="text-xs text-gray-400 text-center py-4">No tienes otras listas creadas.</p>
+    <p class="py-4 text-center text-sm text-ink-muted">{translations.lists.noOtherLists[currentLang]}</p>
     <Button variant="secondary" fullWidth class="mt-4" onclick={() => { closeChangeListModal(); isCreateModalOpen = true; }}>
-      + Crear nueva lista
+      + {translations.lists.createNewList[currentLang]}
     </Button>
   {/if}
 </Modal>

@@ -85,14 +85,14 @@
 </script>
 
 <div
-  class="relative w-full aspect-video overflow-hidden rounded-2xl border border-white/10 bg-black"
+  class="relative w-full aspect-video overflow-hidden rounded-[var(--radius-panel)] border border-line bg-black"
   aria-label={title}
 >
   <div bind:this={container} class="dash-container absolute inset-0"></div>
 
   {#if loading && !error}
     <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-      <span class="rounded-full bg-black/70 px-4 py-2 text-sm text-gray-300">
+      <span class="rounded-full bg-black/70 px-4 py-2 text-sm text-ink-muted">
         Cargando stream...
       </span>
     </div>
@@ -106,7 +106,7 @@
           href={fallbackUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-indigo-500"
+          class="rounded-[var(--radius-card)] bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
         >
           Abrir en AnimeOnsen
         </a>

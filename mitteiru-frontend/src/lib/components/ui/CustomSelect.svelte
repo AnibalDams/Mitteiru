@@ -205,17 +205,17 @@
     aria-selected={opt.value === value}
     aria-disabled={opt.disabled}
     class="w-full px-4 py-2.5 text-left text-sm transition-colors flex items-center gap-3 {opt.disabled
-      ? 'text-gray-500 cursor-not-allowed'
-      : 'text-gray-300 hover:bg-indigo-600/30 hover:text-white cursor-pointer'} {index ===
+      ? 'text-ink-subtle cursor-not-allowed'
+      : 'text-ink-muted hover:bg-white/[0.06] hover:text-ink cursor-pointer'} {index ===
     highlightedIndex && !opt.disabled
-      ? 'bg-indigo-600/30 text-white'
+      ? 'bg-accent-soft text-ink'
       : ''}"
     onclick={() => !opt.disabled && selectOption(opt.value)}
     onmouseenter={() => !opt.disabled && (highlightedIndex = index)}
   >
     {#if opt.value === value && !opt.disabled}
       <svg
-        class="w-4 h-4 text-indigo-400 flex-shrink-0"
+        class="w-4 h-4 text-accent-ink flex-shrink-0"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -223,7 +223,7 @@
         <path
           stroke-linecap="round"
           stroke-linejoin="round"
-          stroke-width="2"
+          stroke-width="1.75"
           d="M5 13l4 4L19 7"
         />
       </svg>
@@ -244,11 +244,11 @@
     {disabled}
     aria-haspopup="listbox"
     aria-expanded={isOpen}
-    class="flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-white/10 bg-gray-900/90 px-4 py-2.5 text-sm text-gray-300 transition-all hover:border-indigo-500/50 focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 md:min-h-0"
+    class="flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3.5 py-2.5 text-sm text-ink transition-colors hover:border-line-strong transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40 disabled:cursor-not-allowed disabled:opacity-50 md:min-h-10"
   >
     <span class="flex-1 truncate text-left">{selectedOption?.label || placeholder}</span>
     <svg
-      class="w-4 h-4 text-gray-400 flex-shrink-0 transition-transform duration-200 {isOpen
+      class="w-4 h-4 text-ink-subtle flex-shrink-0 transition-transform duration-200 {isOpen
         ? 'rotate-180'
         : ''}"
       fill="none"
@@ -258,7 +258,7 @@
       <path
         stroke-linecap="round"
         stroke-linejoin="round"
-        stroke-width="2"
+        stroke-width="1.75"
         d="M19 9l-7 7-7-7"
       />
     </svg>
@@ -284,17 +284,17 @@
       bind:this={menuRef}
       use:portal
       style={menuStyle}
-      class="fixed z-[9999] flex flex-col overflow-hidden w-max bg-gray-900/95 border border-white/10 rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.6)] animate-scale-in"
+      class="fixed z-[9999] flex flex-col overflow-hidden w-max bg-surface-overlay border border-line rounded-[var(--radius-card)] shadow-panel animate-scale-in"
       role="listbox"
       aria-label={placeholder}
     >
       {#if searchable}
-        <div class="shrink-0 p-2 border-b border-white/10">
+        <div class="shrink-0 p-2 border-b border-line">
           <input
             type="text"
             bind:value={searchQuery}
             placeholder="Buscar..."
-            class="w-full bg-gray-800/50 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            class="w-full bg-white/[0.04] border border-line rounded-[var(--radius-control)] px-3 py-2 text-sm text-ink placeholder:text-ink-subtle transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-transparent"
             aria-label="Filtrar opciones"
             onkeydown={handleKeyDown}
           />
@@ -311,7 +311,7 @@
             {@render optionItem(opt, index)}
           {/each}
         {:else}
-          <div class="px-4 py-3 text-center text-gray-500 text-sm">
+          <div class="px-4 py-3 text-center text-ink-subtle text-sm">
             {searchable && searchQuery
               ? "No se encontraron resultados"
               : "No hay opciones disponibles"}

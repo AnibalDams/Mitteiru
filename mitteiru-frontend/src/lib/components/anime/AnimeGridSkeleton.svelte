@@ -14,7 +14,7 @@
 
 <div class={className} aria-hidden="true" data-skeleton-grid>
   {#each items as _, index (index)}
-    <div class="relative aspect-[2/3] overflow-hidden rounded-2xl border border-white/10 bg-gray-900">
+    <div class="relative aspect-[2/3] overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface-raised">
       <Skeleton class="h-full w-full" rounded="rounded-none" />
       <div class="absolute inset-x-3 bottom-3 space-y-2">
         <Skeleton class="h-2 w-1/3" rounded="rounded-full" />

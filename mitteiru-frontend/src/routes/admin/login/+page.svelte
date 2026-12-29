@@ -40,21 +40,21 @@
 </svelte:head>
 
 <div class="max-w-md mx-auto px-4 pt-32 pb-20">
-  <div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 shadow-2xl">
-    <h1 class="text-2xl font-extrabold text-white mb-2">Panel de administración</h1>
-    <p class="text-sm text-gray-400 mb-6">
+  <div class="rounded-[var(--radius-panel)] border border-line bg-surface-raised p-6 shadow-panel sm:p-8">
+    <h1 class="mb-2 text-2xl font-semibold text-ink">Panel de administración</h1>
+    <p class="text-sm text-ink-muted mb-6">
       La sesión se guarda en una cookie HttpOnly y expira en 2 horas.
     </p>
 
     {#if error}
-      <div class="mb-5 bg-red-500/10 border border-red-500/30 text-red-300 px-4 py-3 rounded-xl text-sm">
+      <div class="mb-5 rounded-[var(--radius-control)] border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
         {error}
       </div>
     {/if}
 
     <form class="space-y-4" onsubmit={submit}>
       <div>
-        <label for="admin-email" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">
+        <label for="admin-email" class="mb-2 block text-sm font-medium text-ink-muted">
           Email
         </label>
         <input
@@ -63,12 +63,12 @@
           bind:value={email}
           required
           autocomplete="username"
-          class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          class="w-full rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3.5 py-2.5 text-ink transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
         />
       </div>
 
       <div>
-        <label for="admin-password" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">
+        <label for="admin-password" class="mb-2 block text-sm font-medium text-ink-muted">
           Contraseña
         </label>
         <input
@@ -77,7 +77,7 @@
           bind:value={password}
           required
           autocomplete="current-password"
-          class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          class="w-full rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3.5 py-2.5 text-ink transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
         />
       </div>
 
@@ -85,7 +85,7 @@
         type="submit"
         disabled={loading}
         aria-busy={loading || undefined}
-        class="flex w-full items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-500 disabled:opacity-50 transition-colors cursor-pointer"
+        class="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-control)] bg-accent px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-accent-hover disabled:opacity-50"
       >
         {#if loading}
           <span class="motion-essential h-3.5 w-3.5 rounded-full border-2 border-current border-t-transparent animate-spin" aria-hidden="true"></span>

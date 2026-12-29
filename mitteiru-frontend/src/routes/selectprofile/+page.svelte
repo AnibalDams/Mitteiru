@@ -178,16 +178,12 @@
   <title>Mitteiru - Who's watching?</title>
 </svelte:head>
 
-<div class="relative min-h-[85vh] flex items-center justify-center py-20 px-4 overflow-hidden">
-  <!-- Abstract Glow Backgrounds -->
-  <div class="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] bg-indigo-600/20 rounded-full blur-[120px] pointer-events-none"></div>
-  <div class="absolute bottom-[-10%] right-[-10%] w-[30vw] h-[30vw] bg-purple-600/20 rounded-full blur-[100px] pointer-events-none"></div>
-
-  <div class="w-full max-w-5xl relative z-10">
+<div class="flex min-h-[80vh] items-center justify-center px-4 py-24">
+  <div class="w-full max-w-5xl">
     {#if activeView === 'select'}
       <!-- VIEW 1: SELECTION -->
       <div class="flex flex-col items-center animate-slide-up">
-        <h1 class="mb-8 text-2xl font-extrabold tracking-tight text-white drop-shadow-lg text-center sm:mb-12 sm:text-5xl">
+        <h1 class="mb-8 text-center text-3xl font-semibold tracking-tight text-ink sm:mb-12 sm:text-4xl">
           {translations.profile.whosWatching[currentLang]}
         </h1>
 
@@ -202,7 +198,7 @@
               class="group relative flex cursor-pointer flex-col items-center gap-4 focus:outline-none disabled:cursor-wait"
             >
               <div
-                class="relative w-32 h-32 sm:w-40 sm:h-40 overflow-hidden rounded-2xl border-2 border-transparent shadow-xl transition-all duration-300 group-hover:border-indigo-500 group-hover:scale-105"
+                class="relative h-32 w-32 overflow-hidden rounded-[var(--radius-panel)] border-2 border-transparent transition-colors duration-200 group-hover:border-accent-ink sm:h-40 sm:w-40"
               >
                 <img
                   src={profile.photo || 'https://i.ibb.co/pnkd1F0/itadori.jpg'}
@@ -210,12 +206,12 @@
                   class="h-full w-full object-cover transition-opacity duration-200 {pendingProfileId && pendingProfileId !== profile._id ? 'opacity-40' : 'opacity-100'}"
                 />
                 {#if pendingProfileId === profile._id}
-                  <div class="absolute inset-0 flex items-center justify-center bg-gray-950/60">
-                    <span class="motion-essential h-8 w-8 animate-spin rounded-full border-2 border-indigo-400 border-t-transparent"></span>
+                  <div class="absolute inset-0 flex items-center justify-center bg-surface/60">
+                    <span class="motion-essential h-8 w-8 animate-spin rounded-full border-2 border-accent border-t-transparent"></span>
                   </div>
                 {/if}
               </div>
-              <span class="text-gray-400 font-medium group-hover:text-white transition-colors text-lg">
+              <span class="text-lg font-medium text-ink-muted transition-colors group-hover:text-ink">
                 {pendingProfileId === profile._id
                   ? (currentLang === 'es' ? 'Entrando…' : 'Signing in…')
                   : profile.name}
@@ -230,13 +226,13 @@
             class="group cursor-pointer flex flex-col items-center gap-4 focus:outline-none"
           >
             <div
-              class="w-32 h-32 sm:w-40 sm:h-40 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center group-hover:bg-white/10 group-hover:border-white/30 group-hover:scale-105 transition-all duration-300 shadow-xl"
+              class="flex h-32 w-32 items-center justify-center rounded-[var(--radius-panel)] border border-line bg-white/[0.03] transition-colors duration-200 group-hover:border-line-strong group-hover:bg-white/[0.06] sm:h-40 sm:w-40"
             >
-              <svg class="w-12 h-12 text-gray-400 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+              <svg class="h-10 w-10 text-ink-subtle transition-colors group-hover:text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 4v16m8-8H4" />
               </svg>
             </div>
-            <span class="text-gray-400 font-medium group-hover:text-white transition-colors text-lg">
+            <span class="text-lg font-medium text-ink-muted transition-colors group-hover:text-ink">
               {translations.profile.addProfile[currentLang]}
             </span>
           </button>
@@ -245,7 +241,7 @@
         <button
           onclick={() => (activeView = 'manage')}
           type="button"
-          class="mt-16 px-6 py-2 border border-gray-600 text-gray-400 rounded-full hover:border-white hover:text-white transition-all text-xs sm:text-sm uppercase tracking-widest font-semibold cursor-pointer"
+          class="mt-14 inline-flex min-h-11 cursor-pointer items-center rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-5 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-white/[0.06] hover:text-ink"
         >
           {translations.profile.manageProfiles[currentLang]}
         </button>
@@ -254,10 +250,10 @@
     {:else if activeView === 'manage'}
       <!-- VIEW 2: MANAGE PROFILES -->
       <div class="flex flex-col items-center animate-slide-up">
-        <h1 class="mb-4 text-2xl font-extrabold tracking-tight text-white drop-shadow-lg text-center sm:text-5xl">
-          Gestionar Perfiles
+        <h1 class="mb-2 text-center text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          {translations.profile.manageProfiles[currentLang]}
         </h1>
-        <p class="text-gray-400 text-sm mb-10">Selecciona un perfil para editar su nombre, avatar o eliminarlo.</p>
+        <p class="mb-10 text-sm text-ink-muted">{translations.profile.manageSubtitle[currentLang]}</p>
 
         <div class="flex flex-wrap justify-center gap-6 sm:gap-8">
           {#each profiles as profile (profile._id)}
@@ -268,7 +264,7 @@
               class="group cursor-pointer flex flex-col items-center gap-4 focus:outline-none relative"
             >
               <div
-                class="w-32 h-32 sm:w-40 sm:h-40 rounded-2xl overflow-hidden border-2 border-indigo-500/50 group-hover:border-indigo-500 group-hover:scale-105 transition-all duration-300 shadow-xl relative"
+                class="relative h-32 w-32 overflow-hidden rounded-[var(--radius-panel)] border-2 border-accent/50 transition-colors duration-200 group-hover:border-accent sm:h-40 sm:w-40"
               >
                 <img
                   src={profile.photo || 'https://i.ibb.co/pnkd1F0/itadori.jpg'}
@@ -276,14 +272,14 @@
                   class="w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity"
                 />
                 <div class="absolute inset-0 flex items-center justify-center">
-                  <div class="w-10 h-10 rounded-full bg-indigo-600/90 flex items-center justify-center text-white shadow-lg backdrop-blur-sm group-hover:scale-110 transition-transform">
+                  <div class="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-white">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                     </svg>
                   </div>
                 </div>
               </div>
-              <span class="text-white font-semibold text-lg flex items-center gap-1.5">
+              <span class="flex items-center gap-1.5 text-base font-medium text-ink">
                 {profile.name}
               </span>
             </button>
@@ -293,31 +289,31 @@
         <button
           onclick={() => (activeView = 'select')}
           type="button"
-          class="mt-16 px-8 py-2.5 bg-white text-black rounded-full font-bold hover:bg-gray-200 transition-all text-sm uppercase tracking-widest cursor-pointer shadow-lg"
+          class="mt-14 inline-flex min-h-11 cursor-pointer items-center rounded-[var(--radius-control)] bg-accent px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
         >
-          Listo
+          {translations.profile.done[currentLang]}
         </button>
       </div>
 
     {:else if activeView === 'create'}
       <!-- VIEW 3: CREATION -->
       <div class="flex flex-col items-center w-full max-w-3xl mx-auto animate-slide-up">
-        <h2 class="mb-6 text-2xl font-bold text-white sm:mb-8 sm:text-3xl">{translations.profile.createTitle[currentLang]}</h2>
+        <h2 class="mb-6 text-2xl font-semibold text-ink sm:mb-8 sm:text-3xl">{translations.profile.createTitle[currentLang]}</h2>
 
-        <div class="w-full bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col items-center">
+        <div class="flex w-full flex-col items-center rounded-[var(--radius-panel)] border border-line bg-surface-raised p-6 sm:p-8">
           <!-- Profile Name Input -->
           <div class="w-full max-w-md mb-8">
             <input
               type="text"
               bind:value={newProfileName}
               placeholder={translations.profile.namePlaceholder[currentLang]}
-              class="w-full bg-gray-900/60 border border-white/20 rounded-xl px-6 py-4 text-center text-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all shadow-inner"
+              class="w-full rounded-[var(--radius-control)] border border-line-strong bg-white/[0.03] px-4 py-3 text-center text-lg text-ink placeholder:text-ink-subtle transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
             />
           </div>
 
           <!-- Avatar Selection -->
           <div class="w-full mb-8">
-            <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-4 text-center">
+            <h3 class="mb-4 text-sm font-medium text-ink-muted text-center">
               {translations.profile.chooseAvatar[currentLang]}
             </h3>
             <AvatarSelector
@@ -342,7 +338,7 @@
               loading={isSubmitting}
               onclick={handleCreateProfile}
             >
-              {isSubmitting ? 'Creando...' : translations.profile.createBtn[currentLang]}
+              {isSubmitting ? translations.auth.creatingProfile[currentLang] : translations.profile.createBtn[currentLang]}
             </Button>
           </div>
         </div>
@@ -351,27 +347,27 @@
     {:else if activeView === 'edit'}
       <!-- VIEW 4: EDIT PROFILE -->
       <div class="flex flex-col items-center w-full max-w-3xl mx-auto animate-slide-up">
-        <h2 class="mb-6 text-2xl font-bold text-white sm:mb-8 sm:text-3xl">Editar Perfil</h2>
+        <h2 class="mb-6 text-2xl font-semibold text-ink sm:mb-8 sm:text-3xl">{translations.profile.editProfile[currentLang]}</h2>
 
-        <div class="w-full bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col items-center">
+        <div class="flex w-full flex-col items-center rounded-[var(--radius-panel)] border border-line bg-surface-raised p-6 sm:p-8">
           <!-- Profile Name Input -->
           <div class="w-full max-w-md mb-8">
-            <label for="edit-profile-name" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2 text-center">
-              Nombre del perfil
+            <label for="edit-profile-name" class="mb-2 block text-center text-sm font-medium text-ink-muted">
+              {translations.profile.profileName[currentLang]}
             </label>
             <input
               id="edit-profile-name"
               type="text"
               bind:value={editProfileName}
-              placeholder="Nombre del perfil"
-              class="w-full bg-gray-900/60 border border-white/20 rounded-xl px-6 py-4 text-center text-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all shadow-inner"
+              placeholder={translations.profile.profileName[currentLang]}
+              class="w-full rounded-[var(--radius-control)] border border-line-strong bg-white/[0.03] px-4 py-3 text-center text-lg text-ink placeholder:text-ink-subtle transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
             />
           </div>
 
           <!-- Avatar Selection -->
           <div class="w-full mb-8">
-            <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-4 text-center">
-              Cambiar Avatar
+            <h3 class="mb-4 text-center text-sm font-medium text-ink-muted">
+              {translations.profile.changeAvatar[currentLang]}
             </h3>
             <AvatarSelector
               selectedAvatar={editSelectedAvatar}
@@ -386,7 +382,7 @@
               fullWidth
               onclick={() => (activeView = 'manage')}
             >
-              Cancelar
+              {translations.profile.cancel[currentLang]}
             </Button>
             <Button
               variant="primary"
@@ -395,12 +391,12 @@
               loading={isSubmitting}
               onclick={handleUpdateProfile}
             >
-              {isSubmitting ? 'Guardando...' : 'Guardar Cambios'}
+              {isSubmitting ? translations.profile.saving[currentLang] : translations.profile.saveChanges[currentLang]}
             </Button>
           </div>
 
           <!-- Delete Profile Option -->
-          <div class="mt-8 pt-6 border-t border-white/10 w-full max-w-md text-center">
+          <div class="mt-8 pt-6 border-t border-line w-full max-w-md text-center">
             <button
               onclick={() => openDeleteConfirm(editingProfile)}
               type="button"
@@ -408,9 +404,9 @@
               class="inline-flex items-center gap-2 text-red-400 hover:text-red-300 text-sm font-semibold transition-colors cursor-pointer"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
               </svg>
-              <span>Eliminar Perfil</span>
+              <span>{translations.profile.deleteProfile[currentLang]}</span>
             </button>
           </div>
         </div>
@@ -422,12 +418,12 @@
 <!-- Modal: Delete Profile Confirmation -->
 <ConfirmModal
   isOpen={deleteConfirmModal.open}
-  title="Eliminar Perfil"
-  message={`¿Estás seguro de que quieres eliminar el perfil "${deleteConfirmModal.profile?.name}"? Se borrarán sus listas e historial.`}
+  title={translations.profile.deleteProfile[currentLang]}
+  message={`${translations.profile.deleteProfileConfirmPrefix[currentLang]} "${deleteConfirmModal.profile?.name}"? ${translations.profile.deleteProfileConfirmSuffix[currentLang]}`}
   type="confirm"
   variant="danger"
-  confirmText="Eliminar"
-  cancelText="Cancelar"
+  confirmText={translations.profile.deleteProfile[currentLang]}
+  cancelText={translations.profile.cancel[currentLang]}
   isLoading={isSubmitting}
   onConfirm={confirmDeleteProfile}
   onCancel={cancelDeleteProfile}

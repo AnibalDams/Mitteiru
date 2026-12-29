@@ -24,17 +24,17 @@
   };
 </script>
 
-<div class="flex flex-col items-center justify-center rounded-3xl border border-white/10 bg-white/5 px-6 py-16 text-center">
-  <div class="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-gray-500">
-    <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+<div class="flex flex-col items-center justify-center rounded-[var(--radius-panel)] border border-line bg-surface-raised px-6 py-14 text-center">
+  <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-[var(--radius-card)] border border-line bg-white/[0.03] text-ink-subtle">
+    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={icons[variant]} />
     </svg>
   </div>
 
-  <h2 class="text-lg font-bold text-white text-balance">{title}</h2>
+  <h2 class="text-lg font-medium text-ink text-balance">{title}</h2>
 
   {#if description}
-    <p class="mt-2 max-w-md text-sm leading-relaxed text-gray-400 text-pretty">
+    <p class="mt-2 max-w-md text-sm leading-relaxed text-ink-muted text-pretty">
       {description}
     </p>
   {/if}

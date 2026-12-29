@@ -43,6 +43,8 @@
   // Server data
   let animes = $derived<Anime[]>(data?.animes || []);
   let allGenres = $derived<string[]>(data?.genres || []);
+  let availableYears = $derived<string[]>(data?.years || []);
+  let availableStudios = $derived<string[]>(data?.studios || []);
   let pagination = $derived(data?.pagination || {
     currentPage: 1,
     totalPages: 1,
@@ -75,41 +77,23 @@
 
   // Options for CustomSelect (derived from server data + static options)
   let genreOptions = $derived.by(() => [
-    { value: '', label: `${translations.directory.genre[currentLang]}: ${translations.directory.allGenres[currentLang]}` },
+    { value: '', label: translations.directory.allGenres[currentLang] },
     ...allGenres.map((g) => ({ value: g, label: g }))
   ]);
 
   let statusOptions = $derived.by(() => [
-    { value: '', label: `${translations.directory.status[currentLang]}: ${translations.directory.allStatuses[currentLang]}` },
+    { value: '', label: translations.directory.allStatuses[currentLang] },
     { value: '0', label: translations.directory.finished[currentLang] },
     { value: '1', label: translations.directory.releasing[currentLang] }
   ]);
 
-  // Year and Studio options are now loaded from server via data
-  // We'll compute them from the current page's animes for UI (or could be fetched separately)
-  let availableYears = $derived.by(() => {
-    const yearsSet = new Set<string>();
-    animes.forEach((a: Anime) => {
-      if (a.releaseYear) yearsSet.add(a.releaseYear.toString());
-    });
-    return Array.from(yearsSet).sort((a, b) => Number(b) - Number(a));
-  });
-
-  let availableStudios = $derived.by(() => {
-    const studiosSet = new Set<string>();
-    animes.forEach((a: Anime) => {
-      if (a.studio) studiosSet.add(a.studio);
-    });
-    return Array.from(studiosSet).sort();
-  });
-
   let yearOptions = $derived.by(() => [
-    { value: '', label: `${translations.directory.year[currentLang]}: ${translations.directory.allYears[currentLang]}` },
+    { value: '', label: translations.directory.allYears[currentLang] },
     ...availableYears.map((y) => ({ value: y, label: y }))
   ]);
 
   let studioOptions = $derived.by(() => [
-    { value: '', label: `${translations.directory.studio[currentLang]}: ${translations.directory.allStudios[currentLang]}` },
+    { value: '', label: translations.directory.allStudios[currentLang] },
     ...availableStudios.map((s) => ({ value: s, label: s }))
   ]);
 
@@ -199,92 +183,87 @@
 </script>
 
 <svelte:head>
-  <title>Directory - Mitteiru</title>
+  <title>Directorio - Mitteiru</title>
 </svelte:head>
 
-<div class="pt-28 sm:pt-32 pb-20">
+<div class="pt-24 pb-16 sm:pt-28">
   <Container>
     <PageHeader
       title={translations.directory.title[currentLang]}
       subtitle={translations.directory.subtitle[currentLang]}
-      eyebrow={currentLang === 'es' ? 'Catálogo' : 'Catalog'}
+      eyebrow={translations.directory.catalog[currentLang]}
     />
 
     <!-- Advanced Filters Bar -->
-    <div
-      class="mb-10 hidden flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 shadow-xl isolate z-20 backdrop-blur-xl sm:p-6 md:flex"
-    >
-      <div class="flex flex-wrap gap-3 sm:gap-4 items-center flex-1">
-        <!-- Genre Select -->
-        <CustomSelect
-          bind:value={selectedGenre}
-          options={genreOptions}
-          placeholder={translations.directory.genre[currentLang]}
-          onchange={updateURLAndReload}
-          class="min-w-[180px] sm:min-w-[200px]"
-          searchable={true}
-        />
+    <div class="mb-8 hidden rounded-[var(--radius-panel)] border border-line bg-surface-raised p-4 md:block">
+      <div class="flex flex-col gap-3 xl:flex-row xl:items-center">
+        <div class="grid flex-1 grid-cols-2 gap-3 xl:grid-cols-4">
+          <CustomSelect
+            bind:value={selectedGenre}
+            options={genreOptions}
+            placeholder={translations.directory.genre[currentLang]}
+            onchange={updateURLAndReload}
+            class="min-w-0"
+            searchable={true}
+          />
 
-        <!-- Status Select -->
-        <CustomSelect
-          bind:value={selectedStatus}
-          options={statusOptions}
-          placeholder={translations.directory.status[currentLang]}
-          onchange={updateURLAndReload}
-          class="min-w-[160px] sm:min-w-[180px]"
-          searchable={true}
-        />
+          <CustomSelect
+            bind:value={selectedStatus}
+            options={statusOptions}
+            placeholder={translations.directory.status[currentLang]}
+            onchange={updateURLAndReload}
+            class="min-w-0"
+            searchable={true}
+          />
 
-        <!-- Studio Select -->
-        <CustomSelect
-          bind:value={selectedStudio}
-          options={studioOptions}
-          placeholder={translations.directory.studio[currentLang]}
-          onchange={updateURLAndReload}
-          class="min-w-[180px] sm:min-w-[200px]"
-          searchable={true}
-        />
+          <CustomSelect
+            bind:value={selectedStudio}
+            options={studioOptions}
+            placeholder={translations.directory.studio[currentLang]}
+            onchange={updateURLAndReload}
+            class="min-w-0"
+            searchable={true}
+          />
 
-        <!-- Year Select -->
-        <CustomSelect
-          bind:value={selectedYear}
-          options={yearOptions}
-          placeholder={translations.directory.year[currentLang]}
-          onchange={updateURLAndReload}
-          class="min-w-[140px] sm:min-w-[160px]"
-          searchable={true}
-        />
-      </div>
+          <CustomSelect
+            bind:value={selectedYear}
+            options={yearOptions}
+            placeholder={translations.directory.year[currentLang]}
+            onchange={updateURLAndReload}
+            class="min-w-0"
+            searchable={true}
+          />
+        </div>
 
-      <!-- Sort By -->
-      <div class="flex items-center gap-2">
-        <span class="text-xs text-gray-400 font-semibold uppercase tracking-wider">
-          {translations.directory.sort[currentLang]}
-        </span>
-        <CustomSelect
-          bind:value={sortBy}
-          options={sortOptions}
-          placeholder={translations.directory.sort[currentLang]}
-          onchange={updateURLAndReload}
-          class="min-w-[140px]"
-        />
+        <div class="flex items-center gap-2 xl:border-l xl:border-line xl:pl-4">
+          <span class="shrink-0 text-sm text-ink-subtle">
+            {translations.directory.sortBy[currentLang]}
+          </span>
+          <CustomSelect
+            bind:value={sortBy}
+            options={sortOptions}
+            placeholder={translations.directory.sort[currentLang]}
+            onchange={updateURLAndReload}
+            class="min-w-[170px] flex-1 xl:flex-none"
+          />
+        </div>
       </div>
     </div>
 
     <!-- Mobile Filter Bar -->
-    <div class="sticky top-14 z-30 -mx-4 mb-6 border-y border-white/10 bg-gray-950/90 px-4 py-3 backdrop-blur-xl md:hidden">
+    <div class="sticky top-14 z-30 -mx-4 mb-6 border-y border-line bg-surface/95 px-4 py-3 backdrop-blur-md md:hidden">
       <div class="flex items-center gap-2">
         <button
           type="button"
           onclick={openFilters}
-          class="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 text-sm font-semibold text-gray-200 transition-colors hover:border-indigo-500/50 hover:bg-white/10"
+          class="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-[var(--radius-control)] border border-line bg-white/[0.04] px-3 text-sm font-medium text-ink transition-colors hover:bg-white/[0.08]"
         >
-          <svg class="h-4 w-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M7 12h10M10 18h4" />
+          <svg class="h-4 w-4 text-ink-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6h16M7 12h10M10 18h4" />
           </svg>
           {translations.directory.filters[currentLang]}
           {#if activeFilterCount > 0}
-            <span class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-indigo-600 px-1.5 text-[11px] font-bold text-white">
+            <span class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1.5 text-[11px] font-medium text-white tabular">
               {activeFilterCount}
             </span>
           {/if}
@@ -305,12 +284,12 @@
             <button
               type="button"
               onclick={() => removeFilter(chip.key)}
-              class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1.5 text-xs font-semibold text-indigo-200 transition-colors hover:bg-indigo-500/20"
+              class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-accent/30 bg-accent-soft px-3 py-1 text-xs font-medium text-accent-ink transition-colors hover:bg-accent/20"
               aria-label={`${translations.directory.removeFilter[currentLang]}: ${chip.label}`}
             >
               {chip.label}
               <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
           {/each}
@@ -319,18 +298,17 @@
     </div>
 
     <!-- Results Info -->
-    <div class="mb-6 flex items-center justify-between text-sm text-gray-400">
-      <span class="flex items-center gap-2">
-        {pagination.totalItems} {translations.directory.resultsFound[currentLang] || 'resultados encontrados'}
+    <div class="mb-5 flex items-center justify-between gap-3 text-sm text-ink-muted">
+      <span class="flex items-center gap-2 tabular">
+        {pagination.totalItems} {translations.directory.resultsFound[currentLang]}
         {#if pendingFilters}
-          <span class="inline-flex items-center gap-1.5 text-indigo-400">
-            <span class="motion-essential h-1.5 w-1.5 rounded-full bg-indigo-400 animate-pulse"></span>
-            {currentLang === 'es' ? 'Actualizando…' : 'Updating…'}
+          <span class="text-accent-ink">
+            {translations.feedback.updating[currentLang]}
           </span>
         {/if}
       </span>
-      <span>
-        {translations.directory.page[currentLang] || 'Página'} {pagination.currentPage} {translations.directory.of[currentLang] || 'de'} {pagination.totalPages}
+      <span class="shrink-0 tabular">
+        {translations.directory.page[currentLang]} {pagination.currentPage} {translations.directory.of[currentLang]} {pagination.totalPages}
       </span>
     </div>
 
@@ -338,16 +316,16 @@
     {#if showSkeleton}
       <AnimeGridSkeleton
         count={pagination.itemsPerPage || 15}
-        class="mb-12 grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-4 lg:grid-cols-5"
+        class="mb-10 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"
       />
     {:else if animes.length > 0}
-      <div class="mb-12 grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-4 lg:grid-cols-5">
+      <div class="mb-10 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
         {#each animes as anime, index (anime._id)}
           <AnimeCard
             {anime}
             {index}
             savedListName={savedAnimeListsMap[anime._id]}
-            badgeText={anime.onGoing && !savedAnimeListsMap[anime._id] ? 'Releasing' : ''}
+            badgeText={anime.onGoing ? translations.directory.releasing[currentLang] : ''}
             badgeVariant="watching"
           />
         {/each}
@@ -357,7 +335,7 @@
         variant="search"
         title={translations.directory.noResults[currentLang]}
         description={currentLang === 'es'
-          ? 'Probá quitando algún filtro o explorando todo el catálogo.'
+          ? 'Prueba quitando algún filtro o explora todo el catálogo.'
           : 'Try removing a filter or browsing the whole catalog.'}
       >
         {#snippet action()}

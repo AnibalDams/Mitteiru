@@ -110,15 +110,15 @@
     aria-haspopup="listbox"
     aria-expanded={open}
     aria-label={translations.nav.changeLanguage[currentLang]}
-    class="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-gray-300 transition-colors hover:bg-white/10 hover:text-white {open
-      ? 'border-indigo-500/40 text-white'
+    class="flex items-center gap-1.5 rounded-[var(--radius-control)] border border-line bg-white/[0.04] px-3 py-1.5 text-xs text-ink-muted transition-colors hover:bg-white/[0.08] hover:text-ink {open
+      ? 'border-accent/40 text-ink'
       : ''}"
   >
-    <svg class="h-3.5 w-3.5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <svg class="h-3.5 w-3.5 text-ink-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path
         stroke-linecap="round"
         stroke-linejoin="round"
-        stroke-width="2"
+        stroke-width="1.75"
         d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"
       />
     </svg>
@@ -126,13 +126,13 @@
     <span class="uppercase">{currentShort}</span>
 
     <svg
-      class="h-3 w-3 text-gray-400 transition-transform duration-200 {open ? 'rotate-180' : ''}"
+      class="h-3 w-3 text-ink-subtle transition-transform duration-200 {open ? 'rotate-180' : ''}"
       fill="none"
       stroke="currentColor"
       viewBox="0 0 24 24"
       aria-hidden="true"
     >
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 9l-7 7-7-7" />
     </svg>
   </button>
 
@@ -146,7 +146,7 @@
         tabindex="-1"
         aria-label={translations.nav.language[currentLang]}
         onkeydown={handleKeydown}
-        class="origin-top-left animate-scale-in overflow-hidden rounded-xl border border-white/10 bg-gray-900/95 p-1 shadow-[0_10px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+        class="origin-top-left animate-scale-in overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface-overlay p-1 shadow-panel"
       >
         {#each languages as option (option.code)}
           <button
@@ -154,14 +154,14 @@
             role="option"
             aria-selected={option.code === currentLang}
             onclick={() => selectLanguage(option.code)}
-            class="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors {option.code ===
+            class="flex w-full items-center justify-between gap-2 rounded-[var(--radius-control)] px-3 py-2 text-left text-sm transition-colors {option.code ===
             currentLang
-              ? 'bg-indigo-600/15 text-white'
-              : 'text-gray-300 hover:bg-white/5 hover:text-white'}"
+              ? 'bg-accent-soft text-ink'
+              : 'text-ink-muted hover:bg-white/[0.06] hover:text-ink'}"
           >
             <span class="flex items-center gap-2.5">
               <span
-                class="inline-flex h-6 min-w-8 items-center justify-center rounded-md border border-white/10 bg-white/5 px-1.5 text-[10px] font-bold uppercase tracking-wide text-gray-400"
+                class="inline-flex h-6 min-w-8 items-center justify-center rounded-md border border-line bg-white/[0.04] px-1.5 text-[11px] font-medium uppercase tracking-wide text-ink-subtle"
               >
                 {option.short}
               </span>
@@ -169,8 +169,8 @@
             </span>
 
             {#if option.code === currentLang}
-              <svg class="h-4 w-4 shrink-0 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              <svg class="h-4 w-4 shrink-0 text-accent-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M5 13l4 4L19 7" />
               </svg>
             {/if}
           </button>

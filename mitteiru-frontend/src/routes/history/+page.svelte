@@ -150,7 +150,7 @@
 </script>
 
 <svelte:head>
-  <title>History - Mitteiru</title>
+  <title>Historial - Mitteiru</title>
 </svelte:head>
 
 <div class="mx-auto max-w-7xl px-4 pb-20 pt-24 sm:px-6 sm:pt-32">
@@ -162,9 +162,9 @@
   />
 
   <!-- Filter Bar -->
-  <div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-4 sm:p-6 mb-10 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between shadow-xl">
+  <div class="mb-8 flex flex-col items-start justify-between gap-4 rounded-[var(--radius-panel)] border border-line bg-surface-raised p-4 sm:flex-row sm:items-center sm:p-5">
     <div class="flex flex-wrap gap-3 items-center flex-1">
-      <span class="text-xs text-gray-400 font-semibold uppercase tracking-wider hidden sm:inline">
+      <span class="text-sm text-ink-muted hidden sm:inline">
         {translations.history.filter[currentLang]}:
       </span>
       
@@ -181,7 +181,7 @@
     {#if showCustomRange}
       <div class="flex flex-wrap gap-3 items-center w-full sm:w-auto">
         <div class="flex items-center gap-2">
-          <label for="from-date" class="text-xs text-gray-400 font-medium whitespace-nowrap">
+          <label for="from-date" class="text-xs text-ink-muted font-medium whitespace-nowrap">
             {translations.history.from[currentLang]}
           </label>
           <input
@@ -189,11 +189,11 @@
             type="date"
             bind:value={fromDate}
             onchange={handleDateChange}
-            class="bg-gray-900/50 border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
+            class="rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3 py-2 text-sm text-ink transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
           />
         </div>
         <div class="flex items-center gap-2">
-          <label for="to-date" class="text-xs text-gray-400 font-medium whitespace-nowrap">
+          <label for="to-date" class="text-xs text-ink-muted font-medium whitespace-nowrap">
             {translations.history.to[currentLang]}
           </label>
           <input
@@ -201,7 +201,7 @@
             type="date"
             bind:value={toDate}
             onchange={handleDateChange}
-            class="bg-gray-900/50 border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
+            class="rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3 py-2 text-sm text-ink transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
           />
         </div>
         <Button variant="secondary" size="sm" onclick={clearFilters}>
@@ -216,7 +216,7 @@
   </div>
 
   <!-- Results Info -->
-  <div class="mb-6 flex items-center justify-between text-sm text-gray-400">
+  <div class="mb-6 flex items-center justify-between text-sm text-ink-muted">
     <span>
       {#if pendingFilters}
         {currentLang === 'es' ? 'Actualizando…' : 'Updating…'}
@@ -231,11 +231,11 @@
   <!-- History Grid -->
   {#if showSkeleton}
     <AnimeGridSkeleton
-      count={12}
-      class="mb-12 grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6"
+      count={15}
+      class="mb-10 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"
     />
   {:else if filteredHistory.length > 0}
-    <div class="mb-12 grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+    <div class="mb-10 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
       {#each filteredHistory as item, index (item.anime?._id || item._id || item.id || item.animeId ? `${item.anime?._id || item._id || item.id || item.animeId}-${item.watchedAt || 0}-${index}` : `history-${index}`)}
         {@const animeObj = item.anime || item}
         {@const watchedAt = getWatchedAt(item)}

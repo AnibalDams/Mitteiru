@@ -12,7 +12,7 @@
   let parsedHtml = $derived(renderMarkdown(content));
 </script>
 
-<div class="md-renderer text-gray-300 text-sm sm:text-base leading-relaxed {className}">
+<div class="md-renderer text-ink-muted text-sm sm:text-base leading-relaxed {className}">
   {@html parsedHtml}
 </div>
 

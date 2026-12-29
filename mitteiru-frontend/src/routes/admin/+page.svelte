@@ -123,25 +123,25 @@
 
 <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-20">
   <div class="mb-10 text-center sm:text-left">
-    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-2">
+    <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white mb-2">
       Panel de Administración
     </h1>
-    <p class="text-gray-400 text-sm sm:text-base">
+    <p class="text-ink-muted text-sm sm:text-base">
       Gestiona y agrega nuevo contenido a la plataforma Mitteiru.
     </p>
   </div>
 
   <!-- Tab Switcher -->
-  <div class="flex flex-wrap items-center gap-2 mb-8 bg-white/5 backdrop-blur-md p-1.5 rounded-2xl border border-white/10 w-fit">
+  <div class="flex flex-wrap items-center gap-2 mb-8 bg-surface-raised p-1.5 rounded-[var(--radius-panel)] border border-line w-fit">
     <button
       onclick={() => {
         activeTab = 'anime';
         statusMessage = null;
       }}
       type="button"
-      class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm transition-all cursor-pointer {activeTab === 'anime'
-        ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
-        : 'text-gray-400 hover:text-white hover:bg-white/5'}"
+      class="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] text-sm font-medium transition-colors cursor-pointer {activeTab === 'anime'
+        ? 'bg-accent text-white'
+        : 'text-ink-muted hover:text-white hover:bg-white/[0.05]'}"
     >
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h18M3 16h18" />
@@ -154,9 +154,9 @@
         statusMessage = null;
       }}
       type="button"
-      class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm transition-all cursor-pointer {activeTab === 'episode'
-        ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
-        : 'text-gray-400 hover:text-white hover:bg-white/5'}"
+      class="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] text-sm font-medium transition-colors cursor-pointer {activeTab === 'episode'
+        ? 'bg-accent text-white'
+        : 'text-ink-muted hover:text-white hover:bg-white/[0.05]'}"
     >
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
@@ -171,9 +171,9 @@
           statusMessage = null;
         }}
         type="button"
-        class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm transition-all cursor-pointer {activeTab === 'sources'
-          ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
-          : 'text-gray-400 hover:text-white hover:bg-white/5'}"
+        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] text-sm font-medium transition-colors cursor-pointer {activeTab === 'sources'
+          ? 'bg-accent text-white'
+          : 'text-ink-muted hover:text-white hover:bg-white/[0.05]'}"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -186,7 +186,7 @@
   <!-- Alert Notification -->
   {#if statusMessage}
     <div
-      class="mb-6 p-4 rounded-2xl border font-medium text-sm transition-all {statusMessage.type === 'success'
+      class="mb-6 p-4 rounded-[var(--radius-panel)] border font-medium text-sm transition-colors {statusMessage.type === 'success'
         ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
         : 'bg-red-500/10 border-red-500/30 text-red-400'}"
     >
@@ -201,13 +201,13 @@
         e.preventDefault();
         handleCreateAnime();
       }}
-      class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl"
+      class="space-y-6 rounded-[var(--radius-panel)] border border-line bg-surface-raised p-6 shadow-panel sm:p-8"
     >
-      <h2 class="text-xl font-bold text-white mb-4">Información General del Anime</h2>
+      <h2 class="text-xl font-medium text-white mb-4">Información General del Anime</h2>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
-          <label for="anime-name" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">
+          <label for="anime-name" class="mb-2 block text-sm font-medium text-ink-muted">
             Nombre del Anime *
           </label>
           <input
@@ -216,12 +216,12 @@
             required
             bind:value={animeName}
             placeholder="ej. Bocchi the Rock!"
-            class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            class="w-full rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3.5 py-2.5 text-ink placeholder:text-ink-subtle transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
           />
         </div>
 
         <div>
-          <label for="anime-jp-name" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">
+          <label for="anime-jp-name" class="mb-2 block text-sm font-medium text-ink-muted">
             Nombre en Japonés
           </label>
           <input
@@ -229,13 +229,13 @@
             type="text"
             bind:value={japaneseName}
             placeholder="ej. ぼっち・ざ・ろっく！"
-            class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            class="w-full rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3.5 py-2.5 text-ink placeholder:text-ink-subtle transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
           />
         </div>
       </div>
 
       <div>
-        <label for="anime-synopsis" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">
+        <label for="anime-synopsis" class="mb-2 block text-sm font-medium text-ink-muted">
           Sinopsis *
         </label>
         <textarea
@@ -244,13 +244,13 @@
           bind:value={synopsis}
           rows="4"
           placeholder="Escribe el argumento o resumen del anime..."
-          class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          class="w-full rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3.5 py-2.5 text-ink placeholder:text-ink-subtle transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
         ></textarea>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
         <div>
-          <label for="anime-year" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">
+          <label for="anime-year" class="mb-2 block text-sm font-medium text-ink-muted">
             Año de Estreno
           </label>
           <input
@@ -258,12 +258,12 @@
             type="text"
             bind:value={releaseYear}
             placeholder="ej. 2024"
-            class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            class="w-full rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3.5 py-2.5 text-ink placeholder:text-ink-subtle transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
           />
         </div>
 
         <div>
-          <label for="anime-studio" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">
+          <label for="anime-studio" class="mb-2 block text-sm font-medium text-ink-muted">
             Estudio de Animación
           </label>
           <input
@@ -271,18 +271,18 @@
             type="text"
             bind:value={studio}
             placeholder="ej. CloverWorks, MAPPA"
-            class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            class="w-full rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3.5 py-2.5 text-ink placeholder:text-ink-subtle transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
           />
         </div>
 
         <div>
-          <label for="anime-ongoing" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">
+          <label for="anime-ongoing" class="mb-2 block text-sm font-medium text-ink-muted">
             Estado de Emisión
           </label>
           <select
             id="anime-ongoing"
             bind:value={onGoing}
-            class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+            class="w-full rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3.5 py-2.5 text-ink transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40 cursor-pointer"
           >
             <option value={1}>En emisión (Releasing)</option>
             <option value={0}>Finalizado (Finished)</option>
@@ -292,7 +292,7 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
-          <label for="anime-cover" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">
+          <label for="anime-cover" class="mb-2 block text-sm font-medium text-ink-muted">
             URL Cover / Poster (Vertical 2:3) *
           </label>
           <input
@@ -301,12 +301,12 @@
             required
             bind:value={cover}
             placeholder="https://.../poster.jpg"
-            class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            class="w-full rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3.5 py-2.5 text-ink placeholder:text-ink-subtle transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
           />
         </div>
 
         <div>
-          <label for="anime-image" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">
+          <label for="anime-image" class="mb-2 block text-sm font-medium text-ink-muted">
             URL Banner Horizontal (Background / Hero)
           </label>
           <input
@@ -314,13 +314,13 @@
             type="url"
             bind:value={image}
             placeholder="https://.../banner.jpg"
-            class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            class="w-full rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3.5 py-2.5 text-ink placeholder:text-ink-subtle transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
           />
         </div>
       </div>
 
       <div>
-        <label for="anime-genres" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">
+        <label for="anime-genres" class="mb-2 block text-sm font-medium text-ink-muted">
           Géneros (separados por comas)
         </label>
         <input
@@ -328,7 +328,7 @@
           type="text"
           bind:value={genresInput}
           placeholder="Action, Drama, Slice of Life, Music"
-          class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          class="w-full rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3.5 py-2.5 text-ink placeholder:text-ink-subtle transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
         />
       </div>
 
@@ -345,19 +345,19 @@
         e.preventDefault();
         handleCreateEpisode();
       }}
-      class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl"
+      class="space-y-6 rounded-[var(--radius-panel)] border border-line bg-surface-raised p-6 shadow-panel sm:p-8"
     >
-      <h2 class="text-xl font-bold text-white mb-4">Agregar Episodio a un Anime</h2>
+      <h2 class="text-xl font-medium text-white mb-4">Agregar Episodio a un Anime</h2>
 
       <div>
-        <label for="select-anime-id" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">
+        <label for="select-anime-id" class="mb-2 block text-sm font-medium text-ink-muted">
           Seleccionar Anime *
         </label>
         <select
           id="select-anime-id"
           required
           bind:value={selectedAnimeId}
-          class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+          class="w-full rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3.5 py-2.5 text-ink transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40 cursor-pointer"
         >
           <option value="" disabled selected>-- Elige un anime de la lista --</option>
           {#each animes as a}
@@ -368,7 +368,7 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
-          <label for="ep-number" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">
+          <label for="ep-number" class="mb-2 block text-sm font-medium text-ink-muted">
             Número de Episodio *
           </label>
           <input
@@ -377,12 +377,12 @@
             min="1"
             required
             bind:value={episodeNumber}
-            class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            class="w-full rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3.5 py-2.5 text-ink placeholder:text-ink-subtle transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
           />
         </div>
 
         <div>
-          <label for="ep-name" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">
+          <label for="ep-name" class="mb-2 block text-sm font-medium text-ink-muted">
             Título del Episodio
           </label>
           <input
@@ -390,13 +390,13 @@
             type="text"
             bind:value={episodeName}
             placeholder="ej. 1. Lonely Rolling Loser"
-            class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            class="w-full rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3.5 py-2.5 text-ink placeholder:text-ink-subtle transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
           />
         </div>
       </div>
 
       <div>
-        <label for="ep-link" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">
+        <label for="ep-link" class="mb-2 block text-sm font-medium text-ink-muted">
           Enlace del Video (MP4 / HLS / Embed URL) *
         </label>
         <input
@@ -405,12 +405,12 @@
           required
           bind:value={episodeLink}
           placeholder="https://.../video.mp4"
-          class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          class="w-full rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3.5 py-2.5 text-ink placeholder:text-ink-subtle transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
         />
       </div>
 
       <div>
-        <label for="ep-thumb" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">
+        <label for="ep-thumb" class="mb-2 block text-sm font-medium text-ink-muted">
           URL Thumbnail (Miniatura 16:9)
         </label>
         <input
@@ -418,12 +418,12 @@
           type="url"
           bind:value={episodeThumbnail}
           placeholder="https://.../thumbnail.jpg"
-          class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          class="w-full rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3.5 py-2.5 text-ink placeholder:text-ink-subtle transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
         />
       </div>
 
       <div>
-        <label for="ep-synopsis" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">
+        <label for="ep-synopsis" class="mb-2 block text-sm font-medium text-ink-muted">
           Sinopsis / Descripción del Episodio
         </label>
         <textarea
@@ -431,7 +431,7 @@
           bind:value={episodeSynopsis}
           rows="3"
           placeholder="Resumen del capítulo..."
-          class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          class="w-full rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3.5 py-2.5 text-ink placeholder:text-ink-subtle transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
         ></textarea>
       </div>
 
