@@ -154,13 +154,13 @@
 </script>
 
 <svelte:head>
-  <title>{episode?.name || `Episodio ${episode?.episodeNumber}`} - {anime?.name} - Mitteiru</title>
+  <title>{episode?.name || `${translations.animePage.episode[currentLang]} ${episode?.episodeNumber}`} - {anime?.name} - Mitteiru</title>
 </svelte:head>
 
 {#if !anime || !episode}
-  <div class="max-w-7xl mx-auto px-6 pt-40 text-center py-20">
-    <h1 class="text-3xl font-bold text-gray-300">Episodio no encontrado</h1>
-    <a href="/directory" class="text-indigo-400 mt-4 inline-block font-semibold">Volver al directorio</a>
+  <div class="mx-auto max-w-7xl px-6 pb-20 pt-36 text-center">
+    <h1 class="text-2xl font-semibold text-ink">{translations.animePage.episodeNotFound[currentLang]}</h1>
+    <a href="/directory" class="mt-4 inline-block font-medium text-accent-ink transition-colors hover:text-ink">{translations.animePage.backToDirectory[currentLang]}</a>
   </div>
 {:else}
   {#snippet episodeList()}
@@ -172,83 +172,84 @@
             isEpisodesSheetOpen = false;
             goToEpisode(ep);
           }}
-          class="flex w-full items-center gap-3 rounded-xl p-3 text-left transition-all {String(ep._id) === String(episode._id)
-            ? 'border border-indigo-500/50 bg-indigo-600/30'
-            : 'border border-white/5 bg-black/30 hover:border-white/10 hover:bg-white/5'}"
+          class="flex w-full items-center gap-3 rounded-[var(--radius-card)] border p-2.5 text-left transition-colors {String(ep._id) === String(episode._id)
+            ? 'border-accent/40 bg-accent-soft'
+            : 'border-transparent bg-white/[0.02] hover:bg-white/[0.05]'}"
         >
-          <div class="relative h-10 w-16 flex-shrink-0 overflow-hidden rounded-lg bg-gray-800">
+          <div class="relative h-10 w-16 flex-shrink-0 overflow-hidden rounded-[var(--radius-control)] bg-surface-overlay">
             <img
               src={ep.thumbnail || fallbackPoster}
               alt={ep.name}
               class="h-full w-full object-cover"
             />
-            <span class="absolute bottom-0 right-0 rounded-bl-lg bg-black/80 px-1 py-0.5 text-[10px] font-bold text-white">
+            <span class="absolute bottom-0 right-0 rounded-bl-lg bg-black/80 px-1 py-0.5 font-mono text-[11px] text-white tabular">
               {ep.episodeNumber}
             </span>
           </div>
           <div class="min-w-0 flex-1">
-            <p class="truncate text-sm font-medium {String(ep._id) === String(episode._id) ? 'text-indigo-300' : 'text-white'}">
-              {ep.name || `Episodio ${ep.episodeNumber}`}
+            <p class="truncate text-sm font-medium {String(ep._id) === String(episode._id) ? 'text-accent-ink' : 'text-ink'}">
+              {ep.name || `${translations.animePage.episode[currentLang]} ${ep.episodeNumber}`}
             </p>
-            <p class="mt-0.5 truncate text-xs text-gray-500">
+            <p class="mt-0.5 truncate text-xs text-ink-subtle tabular">
               Ep. {ep.episodeNumber}
             </p>
           </div>
           {#if String(ep._id) === String(episode._id)}
-            <div class="h-2 w-2 rounded-full bg-indigo-400"></div>
+            <div class="h-2 w-2 rounded-full bg-accent-ink"></div>
           {/if}
         </button>
       {/each}
     </div>
   {/snippet}
 
-  <div class="relative w-full min-h-screen pb-20 bg-gray-950">
+  <div class="relative w-full min-h-screen bg-surface pb-20">
     <!-- Blurred Background Hero Banner -->
     <div class="absolute inset-0 w-full h-[50vh] min-h-[400px] overflow-hidden pointer-events-none">
       <img
         src={anime.image || anime.horizontalImage || anime.cover || fallbackHero}
-        alt="Background"
-        class="w-full h-full object-cover opacity-25 filter blur-sm"
+        alt=""
+        aria-hidden="true"
+        class="h-full w-full object-cover opacity-20"
       />
-      <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/80 to-transparent"></div>
-      <div class="absolute inset-0 bg-gradient-to-r from-gray-950 via-gray-950/50 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/85 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/60 to-transparent"></div>
     </div>
 
     <!-- Main Content -->
     <div class="relative z-20 mx-auto flex max-w-7xl flex-col gap-6 px-4 pt-16 sm:px-6 sm:pt-24 md:gap-8">
       
-      <!-- Episode Header: debajo del player en móvil -->
-      <div class="order-2 flex flex-col justify-between gap-4 md:order-1 md:flex-row md:items-center md:gap-6">
+      <!-- Episode Header: tira de metadata debajo del player en todos los tamaños -->
+      <div class="order-2 flex flex-col justify-between gap-4 md:flex-row md:items-center md:gap-6">
         <div class="flex-1">
-          <div class="flex items-center gap-3 mb-3 flex-wrap">
+          <div class="mb-3 flex flex-wrap items-center gap-2">
             <Badge
               variant={anime.onGoing ? 'releasing' : 'finished'}
-              text={anime.onGoing ? 'Releasing' : 'Finished'}
+              text={translations.directory[anime.onGoing ? 'releasing' : 'finished'][currentLang]}
             />
-            <Badge text={`Episodio ${episode.episodeNumber}`} />
+            <Badge text={`${translations.animePage.episode[currentLang]} ${episode.episodeNumber}`} />
             {#if playbackAllowed && episode.sourceId}
-              <Badge text={`Fuente: ${episode.sourceId}`} />
+              <Badge text={`${translations.animePage.source[currentLang]}: ${episode.sourceId}`} />
             {/if}
             {#if anime.studio}
               <Badge text={anime.studio} />
             {/if}
           </div>
           
-          <h1 class="mb-1 text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl md:mb-2 md:text-5xl">
-            {episode.name || `Episodio ${episode.episodeNumber}`}
+          <h1 class="mb-1 text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-3xl md:text-4xl">
+            {episode.name || `${translations.animePage.episode[currentLang]} ${episode.episodeNumber}`}
           </h1>
-          
-          <p class="text-base font-medium text-gray-400 sm:text-lg">
+
+          <p class="text-sm text-ink-muted sm:text-base">
             {anime.name}
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 sm:gap-3">
           <Button variant="secondary" size="lg" onclick={openEpisodeDetails}>
-            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            Detalles
+            {translations.animePage.details[currentLang]}
           </Button>
 
           <Button
@@ -257,8 +258,8 @@
             class="lg:hidden"
             onclick={() => (isEpisodesSheetOpen = true)}
           >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
             </svg>
             {translations.animePage.openEpisodeList[currentLang]}
           </Button>
@@ -267,40 +268,40 @@
 
 <!-- Video Player Section -->
       {#if !playbackAllowed && episode?.externalUnavailable}
-        <div class="mb-4 rounded-2xl border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
-          Este episodio proviene de AnimeOnsen y no está disponible en este entorno.
+        <div class="mb-4 rounded-[var(--radius-card)] border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
+          {translations.animePage.externalUnavailable[currentLang]}
         </div>
       {/if}
-      <section class="relative order-1 md:order-2">
+      <section class="relative order-1">
         {#key activeSrc}
           <div in:fade={{ duration: 180 }}>
             {#if isDashServer}
               <DashPlayer
                 src={activeSrc}
-                title={episode.name || `Episodio ${episode.episodeNumber}`}
+                title={episode.name || `${translations.animePage.episode[currentLang]} ${episode.episodeNumber}`}
                 fallbackUrl={fallbackUrl}
               />
             {:else if isLinkServer}
-              <div class="relative w-full aspect-video bg-gradient-to-br from-gray-900 to-black border border-white/10 rounded-2xl flex flex-col items-center justify-center gap-4 p-6 text-center">
-                <p class="text-lg font-bold text-white">
-                  Este episodio se reproduce en {episode?.sourceId ?? 'la fuente externa'}
+              <div class="relative flex aspect-video w-full flex-col items-center justify-center gap-4 rounded-[var(--radius-panel)] border border-line bg-surface-raised p-6 text-center">
+                <p class="text-lg font-medium text-ink">
+                  {translations.animePage.playsOn[currentLang]} {episode?.sourceId ?? ''}
                 </p>
-                <p class="text-sm text-gray-400 max-w-xl">
-                  La fuente usa su propio reproductor. Ábrelo en una pestaña nueva para evitar bloqueos de cookies de terceros.
+                <p class="max-w-xl text-sm text-ink-muted">
+                  {translations.animePage.linkServerHint[currentLang]}
                 </p>
                 <a
                   href={activeSrc}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition-colors"
+                  class="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-control)] bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
                 >
-                  Abrir episodio en la fuente
+                  {translations.animePage.openEpisodeAtSource[currentLang]}
                 </a>
               </div>
             {:else}
               <VideoPlayer
                 src={activeSrc}
-                title={episode.name || `Episodio ${episode.episodeNumber}`}
+                title={episode.name || `${translations.animePage.episode[currentLang]} ${episode.episodeNumber}`}
                 poster={episode.thumbnail}
                 external={activeExternal}
                 allowExternal={playbackAllowed}
@@ -320,23 +321,48 @@
               href={episode.link}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-indigo-300 underline underline-offset-4 hover:text-indigo-200"
+              class="text-accent-ink underline underline-offset-4 transition-colors hover:text-ink"
             >
-              Abrir en JKAnime
+              {translations.animePage.openIn[currentLang]} JKAnime
             </a>
+          </div>
+        {/if}
+
+        {#if !isLinkServer && !isDashServer}
+          <div
+            class="mt-3 hidden flex-wrap items-center gap-x-4 gap-y-2 md:flex"
+            aria-label={translations.animePage.shortcuts[currentLang]}
+          >
+            <span class="inline-flex items-center gap-1.5 text-xs text-ink-subtle">
+              <kbd class="rounded border border-line bg-white/[0.04] px-1.5 py-0.5 font-mono text-[11px] leading-none text-ink-muted">{currentLang === 'es' ? 'Espacio' : 'Space'}</kbd>
+              {translations.animePage.shortcutPlay[currentLang]}
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-xs text-ink-subtle">
+              <kbd class="rounded border border-line bg-white/[0.04] px-1.5 py-0.5 font-mono text-[11px] leading-none text-ink-muted">←</kbd>
+              <kbd class="rounded border border-line bg-white/[0.04] px-1.5 py-0.5 font-mono text-[11px] leading-none text-ink-muted">→</kbd>
+              {translations.animePage.shortcutSeek[currentLang]}
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-xs text-ink-subtle">
+              <kbd class="rounded border border-line bg-white/[0.04] px-1.5 py-0.5 font-mono text-[11px] leading-none text-ink-muted">M</kbd>
+              {translations.animePage.shortcutMute[currentLang]}
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-xs text-ink-subtle">
+              <kbd class="rounded border border-line bg-white/[0.04] px-1.5 py-0.5 font-mono text-[11px] leading-none text-ink-muted">F</kbd>
+              {translations.animePage.shortcutFullscreen[currentLang]}
+            </span>
           </div>
         {/if}
 
         {#if servers.length > 0}
           <div class="mt-4 flex flex-wrap items-center gap-2">
-            <span class="text-xs uppercase tracking-widest text-gray-500 mr-1">Servidores</span>
+            <span class="mr-1 text-sm text-ink-subtle">{translations.animePage.servers[currentLang]}</span>
             {#each servers as server, index (server.id)}
               <button
                 type="button"
                 onclick={() => (selectedServerIndex = index)}
-                class="px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer {selectedServerIndex === index
-                  ? 'bg-indigo-600 border-indigo-500 text-white'
-                  : 'bg-white/5 border-white/10 text-gray-300 hover:bg-white/10'}"
+                class="cursor-pointer rounded-[var(--radius-control)] border px-3 py-2 text-xs font-medium transition-colors {selectedServerIndex === index
+                  ? 'border-accent bg-accent text-white'
+                  : 'border-line bg-white/[0.03] text-ink-muted hover:bg-white/[0.06] hover:text-ink'}"
                 title={server.url}
               >
                 {server.name}
@@ -347,9 +373,9 @@
                 href={activeSrc}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/10 bg-white/5 text-indigo-300 hover:bg-white/10 transition-colors"
+                class="rounded-[var(--radius-control)] border border-line bg-white/[0.03] px-3 py-2 text-xs font-medium text-accent-ink transition-colors hover:bg-white/[0.06] hover:text-ink"
               >
-                Abrir en nueva pestaña
+                {translations.animePage.openInNewTab[currentLang]}
               </a>
             {/if}
           </div>
@@ -364,11 +390,11 @@
             disabled={!getPrevEpisode()}
             class="min-w-0 flex-1"
           >
-            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M15 19l-7-7 7-7" />
             </svg>
             <span class="flex items-center gap-1">
-              <span>Anterior</span>
+              <span>{translations.directory.previous[currentLang]}</span>
               {#if getPrevEpisode()}
                 <span class="hidden text-xs opacity-75 sm:inline">Ep. {getPrevEpisode()!.episodeNumber}</span>
               {/if}
@@ -383,32 +409,32 @@
             class="min-w-0 flex-1"
           >
             <span class="flex w-full items-center justify-end gap-1">
-              <span>Siguiente</span>
+              <span>{translations.directory.next[currentLang]}</span>
               {#if getNextEpisode()}
                 <span class="hidden text-xs opacity-75 sm:inline">Ep. {getNextEpisode()!.episodeNumber}</span>
               {/if}
-              <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 5l7 7-7 7" />
               </svg>
             </span>
           </Button>
         </div>
       </section>
 
-      <hr class="order-3 border-white/10" />
+      <hr class="order-3 border-line" />
 
       <!-- Episode Synopsis & Details -->
       <section class="order-4 grid gap-6 sm:gap-8 lg:grid-cols-3">
         <div class="lg:col-span-2">
-          <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-6">
-            <div class="flex items-center justify-between mb-4">
-              <h2 class="text-xl font-bold text-white">Sinopsis del Episodio</h2>
+          <div class="rounded-[var(--radius-card)] border border-line bg-surface-raised p-5 sm:p-6">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-lg font-semibold text-ink">{translations.animePage.episodeSynopsis[currentLang]}</h2>
               <Button variant="ghost" size="sm" onclick={openEpisodeDetails}>
-                Ver detalles completos
+                {translations.animePage.viewFullDetails[currentLang]}
               </Button>
             </div>
-            
-            <Markdown content={episode.synopsis || 'Sin sinopsis disponible para este episodio.'} />
+
+            <Markdown content={episode.synopsis || translations.animePage.noEpisodeSynopsis[currentLang]} />
           </div>
 
           <!-- Comments Section -->
@@ -424,8 +450,8 @@
 
         <!-- Episode List Sidebar (solo desktop) -->
         <aside class="hidden lg:col-span-1 lg:block">
-          <div class="custom-scrollbar sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-lg">
-            <h3 class="mb-4 text-lg font-bold text-white">
+          <div class="custom-scrollbar sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto rounded-[var(--radius-card)] border border-line bg-surface-raised p-4">
+            <h3 class="mb-4 text-base font-semibold text-ink">
               {translations.animePage.episodes[currentLang]} ({episodes.length})
             </h3>
 
@@ -437,10 +463,10 @@
   </div>
 
   <!-- Episode Details Modal -->
-  <Modal isOpen={showEpisodeDetails} title={`Episodio ${episode?.episodeNumber}: ${episode?.name}`} onclose={closeEpisodeDetails} size="lg">
+  <Modal isOpen={showEpisodeDetails} title={`${translations.animePage.episode[currentLang]} ${episode?.episodeNumber}: ${episode?.name}`} onclose={closeEpisodeDetails} size="lg">
     <div class="space-y-6">
       <div class="flex items-center gap-4">
-        <div class="w-24 h-13.5 flex-shrink-0 relative rounded-xl overflow-hidden bg-gray-800 border border-white/10">
+        <div class="relative h-14 w-24 flex-shrink-0 overflow-hidden rounded-[var(--radius-control)] border border-line bg-surface-overlay">
           <img
             src={episode.thumbnail || fallbackPoster}
             alt={episode.name}
@@ -448,25 +474,25 @@
           />
         </div>
         <div class="flex-1">
-          <h4 class="text-xl font-bold text-white">{episode.name || `Episodio ${episode.episodeNumber}`}</h4>
-          <p class="text-gray-400 mt-1">{anime.name}</p>
-          <div class="flex items-center gap-3 mt-2 text-sm text-gray-500">
-            <span>Episodio #{episode.episodeNumber}</span>
+          <h4 class="text-lg font-medium text-ink">{episode.name || `${translations.animePage.episode[currentLang]} ${episode.episodeNumber}`}</h4>
+          <p class="mt-1 text-sm text-ink-muted">{anime.name}</p>
+          <div class="mt-2 flex items-center gap-3 text-sm text-ink-subtle">
+            <span>{translations.animePage.episode[currentLang]} #{episode.episodeNumber}</span>
             <span>•</span>
-            <span>De {episodes.length} episodios</span>
+            <span>{episodes.length} {translations.animePage.totalEpisodes[currentLang]}</span>
           </div>
         </div>
       </div>
 
-      <div class="pt-4 border-t border-white/10">
-        <h5 class="font-bold text-white mb-2">Sinopsis completa</h5>
-        <Markdown content={episode.synopsis || 'Sin sinopsis disponible para este episodio.'} />
+      <div class="border-t border-line pt-4">
+        <h5 class="mb-2 font-medium text-ink">{translations.animePage.fullSynopsis[currentLang]}</h5>
+        <Markdown content={episode.synopsis || translations.animePage.noEpisodeSynopsis[currentLang]} />
       </div>
 
       {#if episode.link}
-        <div class="pt-4 border-t border-white/10">
-          <h5 class="font-bold text-white mb-2">Enlace de reproducción</h5>
-          <p class="text-gray-400 text-sm break-all">{episode.link}</p>
+        <div class="border-t border-line pt-4">
+          <h5 class="mb-2 font-medium text-ink">{translations.animePage.playbackLink[currentLang]}</h5>
+          <p class="break-all text-sm text-ink-muted">{episode.link}</p>
         </div>
       {/if}
     </div>
